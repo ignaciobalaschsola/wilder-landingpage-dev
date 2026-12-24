@@ -1,0 +1,80 @@
+/* Home: the first screen is the photograph, whole: the sea, the rocks, the four friends. Below the fold it blurs
+   and dissolves into the paper, where the sample phone stands. */
+body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; z-index: 20; background: none; border: 0; color: #fff; }
+body:has(.hero) .site-header :is(a, nav a, .welcome-brand) { color: #fff; }
+body:has(.hero) .site-header a[aria-current="page"] { color: #ff8fb1; }
+.welcome-grid.hero { --melt: 34svh; position: relative; display: grid; grid-template-columns: 1fr; width: 100%; max-width: none; height: auto; min-height: 100svh; margin: 0; padding: 0; background: none; align-items: end; overflow: visible; }
+
+/* The picture runs past the first screen by --melt. Inside that strip it fades out (the mask) while two ever softer
+   copies of the still cover it, so what dissolves is already out of focus. */
+.hero-back { --fold: calc(100% - var(--melt)); position: absolute; inset: 0 0 calc(-1 * var(--melt)); overflow: hidden; background: #0d0d0d; -webkit-mask: linear-gradient(#000 calc(var(--fold) - 4svh), #000b calc(var(--fold) + var(--melt) * .24), #0005 calc(var(--fold) + var(--melt) * .53), #0001 calc(var(--fold) + var(--melt) * .79), transparent); mask: linear-gradient(#000 calc(var(--fold) - 4svh), #000b calc(var(--fold) + var(--melt) * .24), #0005 calc(var(--fold) + var(--melt) * .53), #0001 calc(var(--fold) + var(--melt) * .79), transparent); }
+.hero-film, .hero-back i { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; filter: grayscale(1) contrast(1.02) brightness(1.2); }
+.hero-film { height: 110svh; }
+.hero-back i { background: url(film/photos/hero.webp?v=2) 42% 50% / cover; transform: scale(1.02); filter: grayscale(1) brightness(1.2) blur(var(--b)); -webkit-mask: linear-gradient(transparent var(--at), #000 calc(var(--at) + 12svh)); mask: linear-gradient(transparent var(--at), #000 calc(var(--at) + 12svh)); }
+.hero-back i:nth-of-type(1) { --b: 5px; --at: calc(var(--fold) - 12svh); } .hero-back i:nth-of-type(2) { --b: 18px; --at: calc(var(--fold) - 3svh); } .hero-back i:nth-of-type(3) { --b: 40px; --at: calc(var(--fold) + 5svh); }
+/* Just enough shade for white words: under the menu, and a soft pool behind the headline. The sea stays visible. */
+.hero-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0008, transparent 14%), radial-gradient(52% 44% at 12% 56%, #000c, #0007 55%, transparent); }
+
+.hero .welcome-copy { position: relative; z-index: 2; align-self: end; color: #fff; width: min(50vw, 900px); padding: 120px 0 clamp(96px, 14svh, 150px) max(clamp(20px, 4.5vw, 72px), calc((100vw - 1560px) / 2)); }
+.hero .welcome-copy h1.welcome-statement { color: #fff; font-size: clamp(44px, min(5.9vw, 10.4vh), 124px); line-height: .93; letter-spacing: -.052em; max-width: none; }
+.hero .welcome-about { color: #fff; font-weight: 520; text-shadow: 0 0 18px #000b; max-width: 27em; font-size: clamp(18px, 1.4vw, 24px); margin-top: 3vh; }
+.hero .welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; width: auto; margin-top: 3.6vh; }
+.hero .welcome-actions .welcome-cta { background: #fff; color: #2b1219; padding: 15px 22px 16px; font-size: 17px; }
+.hero .welcome-actions .welcome-cta > span { display: none; }
+.hero .welcome-actions .welcome-cta:first-child { background: #d92e62; color: #fff; }
+.hero .welcome-actions .welcome-cta:hover { background: #ffd9e4; color: #2b1219; }
+.hero a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The way down to the sample phone. */
+.to-app { position: absolute; z-index: 3; left: 50%; bottom: clamp(14px, 2.6svh, 28px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 24px; border-radius: 99px; background: #fff; color: #2b1219; font-weight: 620; font-size: 19px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; box-shadow: 0 12px 40px #0006; }
+.to-app-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #d92e62; overflow: hidden; }
+.to-app-arrow svg { width: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: to-app 1.9s cubic-bezier(.6, 0, .25, 1) infinite; }
+@keyframes to-app { 0%, 18% { translate: 0 0; } 50% { translate: 0 40px; } 50.01% { translate: 0 -40px; } 82%, 100% { translate: 0 0; } }
+
+/* The phone sits on plain paper. */
+.try { position: relative; z-index: 2; width: 100%; background: none; }
+.try #app-preview { position: relative; width: 100%; max-width: none; margin: 0; border-radius: 0; display: block; background: none; scroll-margin-top: -20svh; }
+.try #app-preview #how { position: relative; background: none; padding: 27svh 20px clamp(56px, 9vh, 110px); min-height: 100svh; max-width: none; }
+.try #app-preview #tabs-heading { color: #2b1219; font-size: clamp(48px, 7vw, 120px); font-weight: 675; letter-spacing: -.052em; line-height: .95; margin: 0 0 .12em; }
+.try .preview-intro, .try .mockup-note { text-align: center; } .try .mockup-note { margin-inline: auto; max-width: 30em; }
+.try .home-guide::before { display: none; }
+@media (min-width: 721px) { .try #app-preview .app-frame { width: min(100%, 360px); --phone-height: min(206cqi, 720px); margin-inline: auto; } }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .welcome-grid.hero { --melt: 20svh; } .try #app-preview #how { padding-top: 19svh; } .try #app-preview { scroll-margin-top: -8svh; }
+  .hero-film { object-position: 88% 50%; height: 64svh; } .hero-back i { display: none; }
+  .hero-back::after { background: linear-gradient(180deg, #0009, transparent 14%), linear-gradient(0deg, #0d0d0d 52%, #0d0d0d00 72%); }
+  .hero .welcome-copy { width: auto; padding: 44svh 22px 92px; }
+  .hero .welcome-copy h1.welcome-statement { font-size: clamp(42px, 11.6vw, 84px); }
+  .hero .welcome-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; } .hero .welcome-actions .welcome-cta { padding: 13px 14px 14px; justify-content: center; text-align: center; font-size: 16px; white-space: nowrap; } .hero .welcome-actions .welcome-cta:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .to-app-arrow svg { animation: none; } }
+/* Ignacio, 17 Dec 2026: "This should slide down and disappear when the user scrolls." index.html adds .gone. */
+.to-app { transition: opacity .45s ease, translate .7s cubic-bezier(.2, .7, .2, 1); }
+.to-app.gone { opacity: 0; translate: 0 60px; pointer-events: none; }
+
+/* 16 Dec 2026, Ignacio's notes: a longer stretch of the picture (the beach) before it melts, more paper before
+   "Try the app", and more room round the phone so using it feels premium. */
+.welcome-grid.hero { --melt: 52svh; }
+.try #app-preview #how { padding-top: 46svh; padding-bottom: clamp(96px, 16vh, 200px); }
+.try .preview-intro { margin-bottom: clamp(36px, 6vh, 72px); }
+.try .mockup-note { margin-top: 14px; }
+@media (min-width: 721px) { .try #app-preview .app-frame { margin-top: clamp(28px, 5vh, 64px); } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .welcome-grid.hero { --melt: 30svh; } .try #app-preview #how { padding-top: 28svh; } }
+
+/* 23 Dec 2026, Ignacio: "Home needs more animations." On arrival the words rise one after the other. Scrolling then moves
+   the camera slowly into the photograph, and the sample app comes up to meet the reader. The scroll-driven part is plain
+   CSS; a browser without it shows the page as it was. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes home-rise { from { opacity: 0; translate: 0 34px; } }
+  .hero .welcome-statement, .hero .welcome-about, .hero .welcome-cta { animation: home-rise .95s cubic-bezier(.2, .8, .2, 1) both; }
+  .hero .welcome-statement { animation-delay: .1s; } .hero .welcome-about { animation-delay: .28s; }
+  .hero .welcome-cta { animation-delay: .42s; } .hero .welcome-cta:nth-child(2) { animation-delay: .5s; } .hero .welcome-cta:nth-child(3) { animation-delay: .58s; }
+  @supports (animation-timeline: view()) {
+    @keyframes home-push { to { scale: 1.12; } }
+    .hero-film { transform-origin: 72% 55%; animation: home-push linear both; animation-timeline: scroll(root); animation-range: 0 130svh; }
+    .try #tabs-heading, .try .app-frame { animation: home-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .try .app-frame { --from: 110px; animation-name: home-phone; animation-range: entry 0% entry 55%; }
+    @keyframes home-phone { from { translate: 0 110px; scale: .92; } }
+  }
+}

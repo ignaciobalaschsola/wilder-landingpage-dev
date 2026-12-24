@@ -1,0 +1,36 @@
+/* The Research page. Paper, big type, black-and-white photographs; pink marks the answer that matters. */
+main { font-family: WilderOutfit, Outfit, system-ui, sans-serif; color: #2b1219; -webkit-font-smoothing: antialiased; --pink: #EC4274; --edge: max(5vw, calc((100vw - 1300px) / 2)); overflow: hidden; }
+main *, main *::before { box-sizing: border-box; }
+main h1, main h2, main p, main ul { margin: 0; padding: 0; } main ul { list-style: none; }
+main h1, main h2 { font-weight: 675; letter-spacing: -.05em; line-height: .96; text-wrap: balance; }
+.r-small { font-size: 16px; line-height: 1.4; color: #75655a; }
+.r-wait { padding: 12vh var(--edge); font-size: 20px; }
+.r-hero { position: relative; height: min(82svh, 900px); min-height: 480px; background: #0b0a0a; color: #fff; }
+.r-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; filter: grayscale(1); display: block; }
+.r-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0b0a0aeb, #0b0a0a30 60%, transparent); }
+.r-hero div { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: 7svh; } .r-hero h1 { font-size: clamp(48px, 8vw, 128px); max-width: 8.5em; } .r-hero p { margin-top: 2.4svh; font-size: clamp(19px, 1.7vw, 27px); }
+.r-sec { position: relative; padding: clamp(72px, 13vh, 150px) var(--edge); }
+.r-fact { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 6vw; }
+.r-fact h2 { font-size: clamp(36px, 4.4vw, 72px); } .r-fact h2 b { font-weight: 720; font-size: 2.5em; line-height: .8; letter-spacing: -.07em; color: var(--pink); } .r-fact h2 span { display: block; margin-top: .25em; }
+.r-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(8px, 1vw, 16px); }
+.r-dots i { aspect-ratio: 1; border-radius: 50%; background: #2b121920; transform: scale(.3); transition: transform .6s calc(var(--i) * 28ms) cubic-bezier(.3, 1.7, .5, 1), background .3s calc(var(--i) * 28ms); } .in .r-dots i { transform: none; } .in .r-dots .yes { background: var(--pink); }
+.r-bars h2 { font-size: clamp(38px, 5vw, 80px); } .r-bars .r-small { margin: 14px 0 34px; font-size: 18px; }
+.r-bars li { display: grid; grid-template-columns: minmax(0, 15em) 1fr 1.8em; align-items: center; gap: 20px; padding: 9px 0; font-size: clamp(17px, 1.5vw, 23px); letter-spacing: -.015em; }
+.r-bars li i { height: 22px; border-radius: 0 4px 4px 0; background: #2b121945; width: calc(var(--w) * 100%); transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s calc(var(--i) * 60ms) cubic-bezier(.2, .8, .2, 1); } .in .r-bars li i { transform: none; } .r-bars .top i { background: var(--pink); } .r-bars .top { font-weight: 660; } .r-bars li b { font-weight: 640; text-align: right; }
+.r-sec.pic:not(.dark) { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5vw; align-items: center; } .r-sec.pic:not(.dark) img { order: 2; width: calc(100% + var(--edge)); height: 100%; min-height: 480px; object-fit: cover; filter: grayscale(1); }
+.r-sec.pic:not(.dark) li { grid-template-columns: minmax(0, 10.5em) 1fr 1.6em; }
+.r-sec.dark { color: #fff; background: #0b0a0a; min-height: 92svh; display: grid; align-items: end; } .r-sec.dark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); } .r-sec.dark::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, #0b0a0af5 10%, #0b0a0aa0 45%, transparent 75%); } .r-sec.dark .r-fact { position: relative; z-index: 2; align-items: end; } .r-sec.dark .r-dots { grid-template-columns: repeat(11, 1fr); gap: 10px; } .r-sec.dark .r-dots i { background: #ffffff40; } .r-sec.dark.in .r-dots .yes { background: var(--pink); }
+.r-end { padding: clamp(80px, 15vh, 170px) var(--edge); border-top: 1px solid #d6cabb; } .r-end h2 { font-size: clamp(56px, 9vw, 150px); } .r-end p { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.r-btn { padding: 17px 28px 19px; border-radius: 99px; background: #d92e62; color: #fff; font-weight: 600; font-size: 19px; letter-spacing: -.015em; text-decoration: none; } .r-btn.line { background: none; color: #2b1219; box-shadow: inset 0 0 0 2px #2b1219; } .r-btn:focus-visible, .r-all summary:focus-visible { outline: 3px solid #2b1219; outline-offset: 4px; }
+.r-all { padding: 0 var(--edge) 80px; } .r-all summary { font-weight: 600; font-size: 22px; letter-spacing: -.025em; cursor: pointer; padding: 16px 0; } .r-all > p { max-width: 44em; margin-top: 14px; }
+#r-tables { columns: 2 380px; column-gap: 60px; padding: 10px 0 30px; } #r-tables table { break-inside: avoid; width: 100%; border-collapse: collapse; margin-bottom: 40px; font-size: 17px; } #r-tables caption { text-align: left; font-weight: 620; line-height: 1.25; letter-spacing: -.015em; padding-bottom: 8px; } #r-tables small { display: block; font-weight: 400; font-size: 15px; color: #75655a; margin-top: 3px; } #r-tables :is(th, td) { border-top: 1px solid #d6cabb; padding: 7px 0; font-weight: 400; text-align: left; } #r-tables td { text-align: right; font-weight: 620; }
+@media (max-width: 760px) {
+  .r-fact, .r-sec.pic:not(.dark) { grid-template-columns: 1fr; gap: 34px; } .r-sec.pic:not(.dark) img { order: 0; width: calc(100% + 2 * var(--edge)); margin: 0 calc(-1 * var(--edge)); min-height: 0; height: 58vw; }
+  .r-bars li, .r-sec.pic:not(.dark) li { grid-template-columns: 1fr 1.8em; gap: 3px 14px; } .r-bars li span { grid-column: 1 / -1; } .r-bars li i { height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .r-dots i, .r-bars li i { transition: none; transform: none; } }
+.r-fact h2 b { margin-right: .06em; }
+.r-sec:not(.pic) { padding-block: clamp(48px, 8.5vh, 100px); } .r-sec.pic { margin-block: clamp(20px, 4vh, 50px); }
+@media (max-width: 760px) { .r-hero img { object-position: 62% 30%; } }
+/* How many people joined the waitlist (waitlist.js fills it in). */
+.r-join h2 { font-size: clamp(36px, 4.4vw, 72px); } .r-join h2 b { font-weight: 720; font-size: 2.5em; line-height: .8; letter-spacing: -.07em; color: var(--pink); margin-right: .06em; } .r-join p { margin-top: 38px; }

@@ -1,0 +1,131 @@
+#app-preview .trip-screen {
+  display: flex; flex: 1; min-height: 0; flex-direction: column; overflow: hidden;
+  border-radius: 2.8em 2.8em 0 0; background: #fbf5ea; color: var(--ink);
+  font-family: WilderOutfit, Outfit, sans-serif;
+}
+#app-preview .trip-head {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  flex: none; min-height: 50px; padding: 8px 48px 2px;
+}
+#app-preview .trip-head h4 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+#app-preview .trip-screen button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+#app-preview .trip-add, #app-preview .trip-back {
+  position: absolute; top: 5px; height: 44px; border: 0; background: transparent;
+}
+#app-preview .trip-screen .trip-add { right: 7px; width: 44px; padding: 0; isolation: isolate; color: #fffaf3; font-size: 24px; font-weight: 550; line-height: 1; }
+#app-preview .trip-add::before { content: ''; position: absolute; z-index: -1; inset: 7px; border-radius: 50%; background: #a42554; }
+#app-preview .trip-back { left: 8px; padding: 0 7px; font-size: 13px; font-weight: 600; color: #77415a; }
+#app-preview .trip-tabs {
+  flex: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px;
+  margin: 1px 9px 7px; padding: 3px; border-radius: 12px; background: #ede2cf;
+}
+#app-preview .trip-tabs button { border: 0; border-radius: 9px; background: transparent; padding: 0; min-height: 37px; font-size: 13px; color: #624f46; }
+#app-preview .trip-tabs [aria-selected="true"] { background: #fffbf3; color: #34202a; font-weight: 650; box-shadow: 0 1px 4px #48332725; }
+#app-preview .trip-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 1px 9px 10px; scrollbar-width: thin; scrollbar-color: #b7a995 transparent; }
+#app-preview .trip-card {
+  display: block; width: 100%; margin: 0 0 8px; border: 1px solid #e0d4c3; border-radius: 13px;
+  overflow: hidden; padding: 0; background: #fffbf4; text-align: left; box-shadow: 0 1px 2px #4432200b;
+}
+#app-preview .trip-card:hover { border-color: #ad938e; }
+#app-preview .trip-with-chat { position: relative; margin-bottom: 8px; }
+#app-preview .trip-with-chat .trip-card { margin: 0; }
+#app-preview .trip-with-chat .trip-state { padding-right: 60px; min-height: 21px; }
+#app-preview .trip-screen .trip-chat-shortcut {
+  position: absolute; bottom: 1px; right: 3px; display: flex; align-items: flex-end; justify-content: center;
+  min-width: 57px; min-height: 44px; padding: 0 7px 9px; border: 0; border-radius: 10px;
+  background: transparent; color: #75253f; font: 650 13px/1.35 WilderOutfit, Outfit, sans-serif;
+}
+#app-preview .trip-chat-shortcut::after { content: "›"; margin-left: 4px; }
+#app-preview .trip-chat-shortcut:hover { text-decoration: underline; }
+#app-preview .trip-band { position: relative; display: block; height: clamp(68px, 26cqi, 80px); background: #ded8c4; }
+#app-preview .trip-band img, #app-preview .trip-hero { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+#app-preview .trip-faces { position: absolute; right: 8px; bottom: 5px; display: flex; }
+#app-preview .trip-faces i {
+  display: grid; width: 22px; height: 22px; margin-left: -4px; place-items: center;
+  border: 1.5px solid #fffbf3; border-radius: 50%; background: #e7d4be; color: #513528;
+  font-size: 10px; font-weight: 650; font-style: normal;
+}
+#app-preview .trip-faces .face-0 { background: #c9dbc6; color: #2f5345; }
+#app-preview .trip-faces .face-1 { background: #efc8b0; color: #643b2c; }
+#app-preview .trip-faces .face-2 { background: #d3d5ec; color: #404663; }
+#app-preview .trip-card-copy { display: grid; padding: 7px 10px 9px; }
+#app-preview .trip-place { font-size: 11.5px; font-weight: 580; line-height: 1.35; color: #466752; }
+#app-preview .trip-card strong { font-size: 18px; font-weight: 660; letter-spacing: -.025em; line-height: 1.12; }
+#app-preview .trip-dates, #app-preview .trip-people { font-size: 12.5px; line-height: 1.35; color: #62534b; }
+#app-preview .trip-empty { margin: 14px 6px; font-size: 14px; line-height: 1.4; color: #62534b; }
+#app-preview .trip-state { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; font-weight: 590; color: #822547; }
+#app-preview .trip-progress { display: flex; gap: 3px; margin-top: 6px; max-width: 100%; }
+#app-preview .trip-progress i { flex: 1; height: 3px; border-radius: 6px; background: #e7d9c4; }
+#app-preview .trip-progress .done { background: #90536a; }
+#app-preview .trip-detail { padding-bottom: 5px; }
+#app-preview .trip-detail .trip-hero { height: 114px; border-radius: 12px; background: #dfd8c6; }
+#app-preview .trip-detail-copy { padding: 10px 5px 3px; }
+#app-preview .trip-detail .trip-title { margin: 1px 0 4px; font-size: 23px; line-height: 1.06; letter-spacing: -.04em; font-weight: 650; }
+#app-preview .trip-detail .trip-people { margin-top: 3px; }
+#app-preview .trip-chat-entry {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 7px 0 0;
+  padding: 8px 14px; border: 1px solid #d5b7bf; border-radius: 22px;
+  background: #f2e3e5; color: #75253f; font: 620 14px/1.2 WilderOutfit, Outfit, sans-serif; cursor: pointer;
+}
+#app-preview .trip-chat-entry::before {
+  content: ""; width: 14px; height: 11px; border: 1.6px solid currentColor; border-radius: 6px 6px 6px 1px;
+}
+#app-preview .trip-scroll.trip-chat { display: flex; flex-direction: column; padding: 0 10px 8px; overflow: hidden; }
+#app-preview .chat-summary { flex: none; padding: 4px 5px 10px; border-bottom: 1px solid #dfd2c2; }
+#app-preview .chat-summary h5 { margin: 0; font-size: 19px; line-height: 1.16; letter-spacing: -.025em; }
+#app-preview .chat-summary p { margin: 3px 0 0; color: #65534b; font-size: 13px; }
+#app-preview .chat-history { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 3px; }
+#app-preview .chat-history ul { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+#app-preview .chat-message {
+  align-self: flex-start; max-width: 87%; background: #eee5d7; color: #34202a;
+  padding: 7px 11px 9px; border-radius: 12px 12px 12px 3px; overflow-wrap: anywhere;
+}
+#app-preview .chat-message span, #app-preview .chat-message strong { display: block; }
+#app-preview .chat-message span { font-size: 14px; line-height: 1.32; white-space: pre-wrap; }
+#app-preview .chat-message strong { margin-bottom: 2px; color: #5a4941; font-size: 12px; font-weight: 650; }
+#app-preview .chat-message.from-you { align-self: flex-end; background: #dceade; border-radius: 12px 12px 3px 12px; }
+#app-preview .chat-message.from-you strong { color: #345742; }
+#app-preview .chat-empty { margin: 0; text-align: center; font-size: 14px; color: #66564b; }
+#app-preview .chat-composer { display: flex; align-items: center; flex: none; gap: 5px; padding-top: 8px; border-top: 1px solid #dfd2c2; }
+#app-preview .chat-composer input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 7px 11px;
+  border: 1px solid #ab9784; border-radius: 16px; background: #fffbf3; color: var(--ink); font: inherit; font-size: 16px;
+}
+#app-preview .chat-composer input:focus-visible, #app-preview .chat-history:focus-visible { outline: 2px solid #286747; outline-offset: -2px; }
+#app-preview .chat-composer button:disabled { background: #e6dccd; color: #68594c; border-color: #e6dccd; cursor: default; }
+#app-preview .trip-detail .trip-intro { margin: 9px 0 12px; font-size: 14px; line-height: 1.35; }
+#app-preview .trip-detail .trip-detail-state, #app-preview .trip-detail [data-trip-choice-status] { color: #75253f; font-size: 13px; font-weight: 600; }
+#app-preview .trip-detail h5, #app-preview .trip-options legend { margin: 10px 0 6px; font-size: 15px; font-weight: 650; line-height: 1.25; }
+#app-preview .trip-options { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+#app-preview .trip-options legend { padding: 0; margin: 0 0 7px; }
+#app-preview .trip-options label { position: relative; display: block; margin-bottom: 5px; }
+#app-preview .trip-options input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#app-preview .trip-options label > span {
+  position: relative; display: flex; align-items: center; min-height: 44px; padding: 7px 30px 7px 10px;
+  border: 1px solid #cebeaa; border-radius: 10px; color: var(--ink); background: #fffbf4; font-size: 13px; line-height: 1.25; cursor: pointer;
+}
+#app-preview .trip-options input:checked + span { background: #efe2e7; color: #6a2340; border-color: #a05c76; font-weight: 630; }
+#app-preview .trip-options input:checked + span::after { position: absolute; right: 11px; content: '✓'; font-size: 15px; }
+#app-preview .trip-screen :is(button,summary):focus-visible, #app-preview .trip-options input:focus-visible + span { outline: 3px solid #286747; outline-offset: -3px; }
+#app-preview .trip-actions { display: flex; align-items: center; gap: 7px; margin: 8px 0; }
+#app-preview .trip-actions button, #app-preview .trip-screen .trip-primary {
+  display: inline-flex; min-height: 44px; padding: 0 13px; align-items: center; justify-content: center; border: 1px solid #c8b79e;
+  border-radius: 22px; background: transparent; font-size: 13px; font-weight: 620;
+}
+#app-preview .trip-screen .trip-primary { background: #34202a; color: #fffbf3; border-color: #34202a; }
+#app-preview .trip-detail h5:not(.trip-title) { margin-top: 15px; }
+#app-preview .trip-day { margin-bottom: 5px; border: 1px solid #ded0bc; border-radius: 10px; background: #fffbf5; }
+#app-preview .trip-day summary { display: grid; align-content: center; position: relative; min-height: 44px; padding: 7px 26px 7px 10px; cursor: pointer; font-size: 14px; font-weight: 600; }
+#app-preview .trip-day summary::-webkit-details-marker { display: none; }
+#app-preview .trip-day summary::after { content: '+'; position: absolute; right: 10px; top: 10px; color: #784b52; }
+#app-preview .trip-day[open] summary::after { content: '−'; }
+#app-preview .trip-day summary small { font-size: 11px; color: #44634d; font-weight: 550; }
+#app-preview .trip-day p { margin: 0; padding: 0 10px 10px; font-size: 13px; line-height: 1.4; color: #5d4e45; }
+#app-preview .trip-detail blockquote { margin: 6px 0 13px; padding: 9px 12px; border-left: 3px solid #b87d87; background: #f3e7dd; font-size: 14px; line-height: 1.4; }
+#app-preview .trip-form { padding: 0 3px 4px; }
+#app-preview .trip-form fieldset:first-child { margin-top: 5px; }
+#app-preview .trip-form .trip-primary { margin-top: 9px; }
+#app-preview .trip-places label > span { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; align-content: center; padding: 4px 26px 4px 4px; }
+#app-preview .trip-places img { grid-row: span 2; border-radius: 6px; object-fit: cover; }
+#app-preview .trip-places small { color: #65534b; font-size: 11px; }
+#app-preview .trip-announce { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }

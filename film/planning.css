@@ -1,0 +1,206 @@
+/* The planning scenes of the story (planning.js): people, vote, brief, agencies, choice. They use photofilm.css's
+   .sc (a tall section), .stage (its pinned sheet), .big, .face and data-on. */
+.film h3, .film p, .film figure { margin: 0; }
+.steps { position: absolute; z-index: 9; top: max(22px, 3svh); left: 50%; transform: translateX(-50%); display: flex; gap: clamp(14px, 2vw, 30px); margin: 0; padding: 0; list-style: none; font-weight: 560; font-size: clamp(13px, 1.2vw, 18px); letter-spacing: -.015em; color: #ffffffa6; white-space: nowrap; }
+.steps .now { color: #fff; font-weight: 660; position: relative; }
+.steps .now::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 5px; border-radius: 9px; background: var(--pink); }
+.steps.ink { color: #75655a; } .steps.ink .now { color: var(--ink); }
+
+/* People */
+.net-lines, .net-faces, .net-fire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.net-h, .compete-h, .many-h { position: absolute; z-index: 5; left: 4vw; right: 4vw; top: max(64px, 8.4svh); text-align: center; font-size: clamp(42px, min(6.2vw, 10.4svh), 116px); }
+.nf { position: absolute; left: 0; top: 0; border-radius: 50%; background: #444 url(photos/crowd.webp) calc(var(--k) / 15 * 100%) 50% / 1600% 100%; box-shadow: 0 0 0 clamp(3px, .35vw, 6px) var(--c); will-change: transform; }
+.nf b { font-style: normal; position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%); font-weight: 600; font-size: clamp(15px, 1.4vw, 24px); letter-spacing: -.02em; opacity: 0; transition: opacity .3s; text-shadow: 0 1px 12px #000; }
+.nf.named b { opacity: 1; } .nf.star { box-shadow: 0 0 0 7px var(--pink); }
+.js .net-h[data-on] { transition-duration: .3s, .8s; }
+.match { position: absolute; z-index: 3; left: 24vw; right: max(12vw, 90px); top: 0; bottom: 0; }
+.m-lane, .m-free { position: absolute; top: 52%; height: 6px; margin-top: -3px; border-radius: 99px; background: var(--c, #fff); left: 0; right: 0; }
+.m-free { height: 7svh; margin-top: -3.5svh; left: calc((var(--a) - 1) / 31 * 100%); right: calc((31 - var(--b)) / 31 * 100%); } .m-lane.two, .m-free.two { top: 79%; }
+.m-hit { position: absolute; top: calc(52% - 6svh); bottom: calc(21% - 6svh); left: calc(8 / 31 * 100%); width: calc(3 / 31 * 100% + 8px); margin-left: -4px; border-radius: 34px; background: #ec42744d; box-shadow: inset 0 0 0 7px var(--pink); }
+.match b { position: absolute; left: calc(12.6 / 31 * 100%); top: 65.5%; transform: translateY(-50%); font-weight: 680; font-size: clamp(26px, 3.4vw, 60px); letter-spacing: -.05em; color: #ff8fb1; white-space: nowrap; }
+.hello { position: absolute; z-index: 3; left: 25vw; right: 25vw; top: 60%; transform: translateY(-50%); display: grid; gap: 1.6svh; }
+.hello p { justify-self: end; padding: .55em .95em .62em; border-radius: 1.25em 1.25em .3em 1.25em; background: var(--f0); color: #170d10; font-weight: 540; font-size: clamp(18px, 2.3vw, 38px); letter-spacing: -.02em; }
+.hello .them { justify-self: start; background: #fff; border-radius: 1.25em 1.25em 1.25em .3em; }
+.js .hello p[data-on] { scale: .7; transform-origin: 100% 100%; transition: opacity .2s, scale .7s var(--spring), translate .7s var(--spring); } .js .hello p.on { scale: 1; } .js .hello .them { transform-origin: 0 100%; }
+.net-fire { z-index: 4; } .net-fire::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, transparent 55%, #0b0a0ae8); }
+
+/* Vote */
+.opts { position: absolute; inset: 0; display: flex; gap: 5px; }
+.opt { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0b0a0a; color: #fff; text-align: left; cursor: pointer; font: inherit; transition: flex-grow 1.1s var(--glide); }
+.opt > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); transition: filter .6s, scale 1.2s var(--glide); }
+.opt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000b 0, transparent 34%, transparent 46%, #000e); transition: box-shadow .4s; }
+.opt:hover > img { scale: 1.03; } .opt:focus-visible::after, .opt.won::after { box-shadow: inset 0 0 0 7px var(--pink); }
+.opt.won { flex-grow: 2.6; } .opt.lost > img { filter: grayscale(1) brightness(.4); }
+.opt-words { position: absolute; z-index: 2; left: clamp(16px, 2.2vw, 40px); right: 12px; bottom: clamp(18px, 4svh, 48px); display: grid; justify-items: start; gap: 8px; }
+.opt em { font-style: normal; font-weight: 620; font-size: clamp(13px, 1.15vw, 19px); padding: .42em .85em .5em; border-radius: 99px; background: #f4eee2; color: var(--ink); letter-spacing: -.01em; }
+.opt b { font-weight: 660; font-size: clamp(25px, 2.8vw, 54px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; } .opt small { font-size: clamp(17px, 1.6vw, 27px); font-weight: 560; letter-spacing: -.02em; }
+.opt .faces { min-height: clamp(46px, 7svh, 62px); align-items: center; margin-top: 4px; } .opt .face { width: clamp(40px, 5.6svh, 54px); height: clamp(40px, 5.6svh, 54px); margin-right: 10px; animation: land .7s var(--spring); }
+@keyframes land { from { scale: .2; opacity: 0; } }
+.vote-h { position: absolute; z-index: 5; left: 0; right: 0; top: max(64px, 8.4svh); text-align: center; pointer-events: none; font-size: clamp(42px, min(6.2vw, 10.4svh), 116px); }
+.vote-hint, .vote-result { position: absolute; z-index: 5; left: 0; right: 0; top: calc(max(64px, 8.4svh) + min(7vw, 12svh)); text-align: center; pointer-events: none; font-weight: 560; font-size: clamp(18px, 1.7vw, 28px); letter-spacing: -.02em; } .vote-result { left: 50%; right: auto; transform: translateX(-50%); padding: .35em .9em .45em; border-radius: 99px; background: var(--pink); white-space: nowrap; }
+.opt .face, .bid .face { filter: none; }   /* a filter would grey the friend's colour round the face too */
+
+/* Brief */
+.sc-brief .stage { background: var(--site-paper); color: var(--ink); }
+.one { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr minmax(0, 520px); align-items: center; gap: 5vw; padding: 70px max(9vw, calc((100vw - 1300px) / 2)) 20px max(5vw, calc((100vw - 1300px) / 2)); }
+.one .big { font-size: clamp(48px, min(7.4vw, 14svh), 136px); }
+.page, .slip, .card-brief { background: #fff; color: var(--ink); border-radius: 30px; box-shadow: 0 34px 80px #2b12192e; }
+.page { padding: 30px 36px 24px; rotate: 1.6deg; } .film .page h3 { font-weight: 680; font-size: clamp(32px, 3vw, 46px); letter-spacing: -.045em; margin-bottom: 10px; }
+.page .row { display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1.5px solid #2b121918; padding: clamp(8px, 1.5svh, 14px) 0; } .page .row span { grid-column: 1; color: #75655a; font-size: 16px; } .page .row b { grid-column: 1; font-weight: 600; font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -.02em; }
+.marks { display: flex; gap: 4px; } .marks i { background: var(--c); border-radius: 9px; } .page .marks { grid-area: 1 / 2 / 3 / 3; } .page .marks i { width: 9px; height: 30px; transform-origin: 50% 100%; scale: 1 0; transition: scale .6s var(--spring); } .page .row.on .marks i { scale: 1; } .page .marks i:nth-child(2) { transition-delay: .08s; } .page .marks i:nth-child(3) { transition-delay: .16s; } .page .marks i:nth-child(4) { transition-delay: .24s; }
+.js .page[data-on] { transition: opacity .3s, translate .9s var(--glide); }
+.many-h { color: var(--ink); } .many { position: absolute; inset: 0; } .js .many[data-on] { translate: none; pointer-events: none; }
+.slips { position: absolute; left: max(2.5vw, calc((100vw - 1640px) / 2)); right: max(5.5vw, calc((100vw - 1640px) / 2)); top: 29svh; bottom: 12svh; display: grid; grid-template-columns: .84fr 1fr 1.06fr 1.06fr 1.1fr; column-gap: 1.1vw; align-items: center; }
+.slip { padding: clamp(14px, 1.5vw, 26px); rotate: var(--r, 0deg); opacity: 0; transform: translateY(90px) scale(.9); transition: opacity .3s, transform .9s var(--spring); } .slip.in { opacity: 1; transform: none; }
+.s0 { --r: -4deg; grid-area: 1 / 1; align-self: start; margin-top: 4svh; } .s1 { --r: 3deg; grid-area: 1 / 1; align-self: end; margin-bottom: 3svh; } .s2 { --r: 2deg; grid-area: 1 / 2; } .s3 { --r: -2deg; grid-area: 1 / 3; } .s4 { --r: 1.6deg; grid-area: 1 / 4; } .s5 { --r: -1.4deg; grid-area: 1 / 5; }
+.film .slip h3 { font-weight: 680; font-size: clamp(22px, 2.3vw, 40px); line-height: 1.02; letter-spacing: -.045em; margin-bottom: 10px; } .slip p { border-top: 1.5px solid #2b121918; padding: clamp(5px, .95svh, 10px) 0; font-weight: 520; font-size: clamp(14px, 1.2vw, 20px); letter-spacing: -.015em; } .slip .marks i { width: 30px; height: 8px; } .slip .marks { margin-top: 6px; }
+.scale { position: absolute; left: max(2.5vw, calc((100vw - 1640px) / 2)); right: max(6vw, calc((100vw - 1640px) / 2)); bottom: 4svh; display: flex; align-items: center; gap: 18px; font-weight: 620; font-size: clamp(16px, 1.5vw, 24px); letter-spacing: -.02em; } .scale i { flex: 1; height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--f0), var(--pink)); transform: scaleX(var(--t, 0)); transform-origin: 0 50%; }
+
+/* Agencies: the brief in the middle, the offers landing round it as photographs of the trips. */
+.card-brief { grid-area: 1 / 2 / 3 / 3; align-self: center; padding: clamp(18px, 2vw, 34px); border-radius: 26px; box-shadow: 0 0 100px #ffffff47; } .film .card-brief h3 { font-weight: 680; font-size: clamp(26px, 2.6vw, 42px); letter-spacing: -.045em; margin-bottom: 8px; } .card-brief p { font-size: clamp(16px, 1.45vw, 23px); line-height: 1.42; font-weight: 480; letter-spacing: -.015em; }
+
+/* Choose */
+.bids { position: absolute; left: max(5vw, calc((100vw - 1320px) / 2)); right: max(7.5vw, calc((100vw - 1320px) / 2)); top: 25svh; bottom: 5svh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; align-items: center; }
+.bid { display: grid; grid-template-rows: 1fr auto; height: 86%; border-radius: 30px; overflow: hidden; background: #262426; box-shadow: inset 0 0 0 1px #ffffff24; transition: height .9s var(--spring), box-shadow .4s, opacity .5s; }
+.bid img { width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: grayscale(1); } .bid > div { padding: clamp(14px, 1.6vw, 26px) clamp(16px, 1.8vw, 30px); }
+.film .bid h3 { display: flex; justify-content: space-between; gap: 10px; font-weight: 660; font-size: clamp(19px, 2.1vw, 34px); letter-spacing: -.04em; white-space: nowrap; } .bid h3 b { font-weight: 660; } .bid p { margin: 6px 0 14px; color: #ffffffb8; font-size: clamp(15px, 1.3vw, 20px); line-height: 1.3; }
+.bid .faces { min-height: 52px; align-items: center; } .bid .face { width: 48px; height: 48px; margin-right: 9px; } .js .bid .face[data-on] { scale: .2; translate: none; transition: opacity .2s, scale .7s var(--spring); } .js .bid .face.on { scale: 1; }
+
+/* Doors */
+.sc-door .clip { object-fit: cover; } .door-names { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); pointer-events: none; } .door-names span { padding: 18px 20px; font-weight: 620; font-size: clamp(17px, 1.6vw, 26px); letter-spacing: -.02em; border-bottom: 9px solid var(--c); }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .steps { left: 14px; transform: none; gap: 13px; font-size: 13px; top: 16px; }
+  .net-h, .compete-h, .many-h, .vote-h { left: 20px; right: 52px; top: 54px; text-align: left; font-size: clamp(40px, 11.4vw, 88px); }
+  .js .sc .net-h { right: 20px; }
+  .match { left: 26vw; right: 62px; } .m-lane, .m-free { top: 50%; } .m-lane.two, .m-free.two { top: 72%; } .m-hit { top: calc(50% - 5svh); bottom: calc(28% - 5svh); } .match b { top: 61%; } .m-free { height: 5svh; margin-top: -2.5svh; }
+  .hello { left: 18px; right: 62px; top: 62%; }
+  .opts { flex-direction: column; } .opt b { font-size: 25px; } .opt-words { bottom: 14px; gap: 5px; } .opt .faces { position: absolute; right: 50px; bottom: 0; margin: 0; } .opts { top: 24svh; } .vote-hint, .vote-result { text-align: left; left: 22px; top: 19svh; }
+  .one { grid-template-columns: 1fr; align-content: center; gap: 24px; padding: 48px 58px 16px 20px; } .one .big { font-size: 12vw; } .one .big br:first-of-type { display: none; } .page { padding: 20px 22px 14px; border-radius: 24px; }
+  .slips { display: flex; left: 20px; right: 20px; top: 25svh; gap: 16px; align-items: center; } .slip { flex: 0 0 66vw; margin: 0 !important; align-self: center !important; } .slip p { font-size: 17px; } .film .slip h3 { font-size: 30px; } .scale { left: 20px; right: 64px; }
+  .card-brief { grid-area: 2 / 1 / 3 / 3; padding: 14px 18px; border-radius: 20px; } .film .card-brief h3 { margin-bottom: 2px; } .card-brief p { line-height: 1.3; }
+  .bids { left: 20px; right: 58px; top: 24svh; bottom: 18px; grid-template-columns: 1fr; gap: 12px; } .bid { height: 100%; min-height: 0; grid-template: none / 34% 1fr; border-radius: 22px; } .bid > div { padding: 12px 14px; } .bid p { margin: 3px 0 6px; font-size: 14px; } .bid .faces { min-height: 34px; } .bid .face { width: 34px; height: 34px; }
+  .door-names { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .opt .face { animation: none; } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .sc:is(.sc-net, .sc-vote, .sc-choose) .stage::after { display: none; }
+  .vote-result { left: 22px; right: auto; transform: none; } .opt .face { width: 28px; height: 28px; margin-right: 7px; border-width: 2px; } .opt .faces { min-height: 28px; bottom: -3px; }
+  .slips { right: 64px; }
+}
+/* Each friend's name and colour sit on their own door. Near the film's own shape it is stretched a little so the
+   quarters line up; on any other shape the film is cropped, so the names go. */
+.sc-door .door-names span { padding: 0; } .door-names span::before { content: none; }
+.door-names span { display: grid; align-items: end; justify-items: start; }
+.door-names b { margin: 14px; padding: .3em .8em .4em; border-radius: 99px; background: var(--c); color: #170d10; font-weight: 620; }
+@media (min-aspect-ratio: 145/100) and (max-aspect-ratio: 2/1), (min-aspect-ratio: 40/100) and (max-aspect-ratio: 56/100) { .sc-door .clip { object-fit: fill; } }
+@media (max-aspect-ratio: 40/100), (min-aspect-ratio: 56/100) and (max-aspect-ratio: 145/100), (min-aspect-ratio: 2/1) { .door-names { display: none; } }
+
+.ask-try { margin: 0; font-size: 17px; color: #5b483a; } .ask-try a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+
+/* Or one friend does it all: the second beat, the money. */
+.pay-back { margin-top: .5em; font-weight: 640; }
+
+/* People, second half: three kinds of trip, then why a stranger is safe (check, then rating). */
+.nf { transition: box-shadow .3s; } .nf.picked { box-shadow: 0 0 0 clamp(4px, .42vw, 7px) #fff; }
+.nf.busy { filter: grayscale(1) brightness(.6); } .nf.busy b { opacity: 1; } .nf.busy b { white-space: nowrap; } .nf.busy b::after { content: " is busy"; }
+.nf.busy:first-child b::after { content: none; }
+.nf .tick { position: absolute; right: 2%; bottom: 2%; width: 27%; padding: 4.5%; border-radius: 50%; background: var(--pink); fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 0 0 6px #0b0a0a; scale: 0; transition: scale .6s var(--spring); } .nf.ok .tick { scale: 1; }
+.cf { display: inline-block; width: 34px; height: 34px; margin-right: 5px; border-radius: 50%; background: #444 url(photos/crowd.webp) calc(var(--k) / 15 * 100%) 50% / 1600% 100%; }
+.idea { position: absolute; z-index: 4; left: max(4.5vw, calc((100vw - 1500px) / 2)); top: 62%; width: clamp(230px, 23vw, 350px); border-radius: 28px; overflow: hidden; background: #f4eee2; color: var(--ink); rotate: -2deg; }
+.js .idea[data-on] { translate: -60px -46%; scale: .9; transition: opacity .25s, translate .8s var(--spring), scale .8s var(--spring); } .js .idea.on { translate: 0 -50%; scale: 1; }
+.idea img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(1); } .idea p { display: grid; gap: 3px; padding: 16px 20px 20px; }
+.idea small { font-size: 15px; color: #75655a; } .idea b { font-weight: 660; font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -.04em; line-height: 1.05; } .idea p span { margin-top: 9px; display: flex; }
+.switch { position: absolute; z-index: 5; left: max(4.5vw, calc((100vw - 1500px) / 2)); top: max(64px, 10svh); display: flex; align-items: center; gap: 14px; font-weight: 560; font-size: clamp(16px, 1.4vw, 22px); letter-spacing: -.02em; }
+.switch i { width: 62px; height: 36px; border-radius: 99px; background: #ffffff40; position: relative; transition: background .4s .55s; } .switch i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: translate .5s .5s var(--spring); } .switch.on i { background: var(--pink); } .switch.on i::after { translate: 26px 0; }
+.checks, .score { position: absolute; z-index: 4; left: 52vw; top: 63%; width: min(40vw, 560px); } .js :is(.checks, .score)[data-on] { translate: 0 -46%; transition: opacity .3s, translate .8s var(--spring); } .js :is(.checks, .score).on { translate: 0 -50%; }
+.checks { display: grid; gap: 2.4svh; } .checks p { display: flex; align-items: center; gap: .6em; font-weight: 600; font-size: clamp(24px, 2.7vw, 48px); letter-spacing: -.04em; } .checks svg { flex: none; width: 1.35em; padding: .25em; border-radius: 50%; background: var(--pink); fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.score p { display: flex; align-items: center; gap: 20px; } .score p b { font-weight: 700; font-size: clamp(84px, 9.5vw, 170px); line-height: .9; letter-spacing: -.07em; color: #ff8fb1; } .score p span { font-size: clamp(16px, 1.4vw, 23px); line-height: 1.2; letter-spacing: -.015em; }
+.score ul { list-style: none; margin: 2.6svh 0 0; padding: 0; display: grid; gap: 1.1svh; } .score li { display: grid; grid-template-columns: 8.4em 1fr 2em; align-items: center; gap: 14px; font-size: clamp(16px, 1.4vw, 23px); letter-spacing: -.02em; } .score li i { height: 12px; border-radius: 9px; background: linear-gradient(90deg, var(--pink) calc(var(--v) * 20%), #ffffff24 0); transform-origin: 0 50%; scale: 0 1; transition: scale .9s var(--glide); } .score.on li i { scale: 1; } .score li b { font-weight: 640; text-align: right; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .idea { left: 18px; top: auto; bottom: 20px; width: min(310px, calc(100vw - 84px)); display: grid; grid-template-columns: 96px 1fr; border-radius: 22px; } .js .idea[data-on] { translate: 0 40px; } .js .idea.on { translate: 0 0; } .idea img { height: 100%; aspect-ratio: auto; } .idea p { padding: 12px 14px 14px; } .idea b { font-size: 20px; } .cf { width: 27px; height: 27px; }
+  .switch { left: 20px; top: 148px; }
+  .checks, .score { left: 20px; right: 62px; width: auto; top: 79%; } .score { top: 81%; } .score p b { font-size: 66px; } .score ul { margin-top: 10px; gap: 5px; } .score li { grid-template-columns: 7.6em 1fr 2em; gap: 8px; }
+}
+
+/* The vote, three rounds laid over each other; the question under the headline turns into the result. */
+.vote-ask { position: absolute; z-index: 5; left: 0; right: 0; top: calc(max(64px, 8.4svh) + min(7vw, 12svh)); display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.vote-ask b { font-weight: 620; font-size: clamp(22px, 2.3vw, 40px); letter-spacing: -.035em; padding: .22em .8em .32em; border-radius: 99px; transition: background .3s; } .vote-ask.done b { background: var(--pink); } .vote-ask span { font-size: 17px; } .vote-ask [hidden] { display: none; }
+.opt .opt-words b { font-size: clamp(27px, 3.2vw, 60px); }
+/* Both said yes: the one word each has to give before anything is booked. */
+.yes { position: absolute; z-index: 4; left: 0; right: 0; bottom: 6svh; display: flex; justify-content: center; gap: 16px; } .yes span { padding: .5em 1em .6em; border-radius: 99px; background: var(--pink); font-weight: 640; font-size: clamp(20px, 2.1vw, 36px); letter-spacing: -.03em; } .js .yes[data-on] { translate: none; } .js .yes span[data-on] { scale: .5; transition: opacity .2s, scale .7s var(--spring), translate .7s var(--spring); } .js .yes span.on { scale: 1; }
+.hello { top: 58%; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .vote-ask { left: 10px; right: auto; top: 18.4svh; justify-items: start; } .vote-ask span { display: none; } .yes { left: 20px; right: 62px; } .hello { top: 63%; } .opt .opt-words b { font-size: 24px; max-width: 8.5em; } }
+.opts { isolation: isolate; background: #0b0a0a; } .opts:nth-of-type(2) .opt:nth-child(2) > img { object-position: 12% 50%; }
+.vote-ask span { font-weight: 560; text-shadow: 0 0 14px #000, 0 0 4px #000; }
+
+/* The knot: a trip's little jobs, then one AI agency. */
+.knot { position: absolute; inset: 0; width: 100%; height: 100%; } .knot path { fill: none; stroke: #ffffff3d; stroke-width: 2.5; stroke-linecap: round; }
+.jobs span { position: absolute; left: 0; top: 0; z-index: 2; padding: .45em .9em .55em; border-radius: 99px; background: #f4eee2; color: var(--ink); font-weight: 580; font-size: clamp(15px, 1.75vw, 30px); letter-spacing: -.025em; white-space: nowrap; will-change: transform; }
+.orb { position: absolute; left: 0; top: 0; z-index: 3; width: min(40svh, 74vw); height: min(40svh, 74vw); border-radius: 50%; background: var(--pink); box-shadow: 0 0 120px #ec427480; display: grid; place-items: center; text-align: center; }
+.orb span { grid-area: 1 / 1; font-weight: 680; font-size: clamp(28px, 5svh, 58px); line-height: 1; letter-spacing: -.05em; } .js .orb span[data-on] { translate: none; }
+/* Competing agencies: three AI ones, one old-school. */
+.join { grid-area: 1 / 2 / 3 / 3; align-self: end; text-align: center; font-weight: 600; font-size: clamp(18px, 1.7vw, 28px); line-height: 1.15; letter-spacing: -.03em; padding-bottom: 5svh; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .join { display: none; } .sc.sc-tangle .stage::after { display: none; } }
+.join { max-width: 21em; justify-self: center; padding-bottom: 3svh; font-size: clamp(17px, 1.5vw, 24px); text-wrap: balance; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .join { display: block; grid-area: 2 / 1 / 3 / 3; align-self: stretch; z-index: 2; max-width: none; justify-self: stretch; padding: 0 18px; border-radius: 20px; background: var(--pink); display: grid; place-items: center; font-size: 17px; } .js .join[data-on] { translate: none; }
+  .orb { width: 58vw; height: 58vw; } .jobs span { font-size: 13.5px; }
+}
+
+/* How many are going, while the mixes flick past. */
+.count { position: absolute; z-index: 4; left: max(4.5vw, calc((100vw - 1500px) / 2)); top: 62%; width: clamp(230px, 23vw, 350px); text-align: center; } .js .count[data-on] { translate: 0 -50%; } .count b { display: block; font-weight: 720; font-size: clamp(120px, 17vw, 300px); line-height: .8; letter-spacing: -.07em; color: #ff8fb1; } .count span { display: block; margin-top: .6em; font-weight: 600; font-size: clamp(18px, 1.8vw, 30px); letter-spacing: -.03em; }
+.idea p span { flex-wrap: wrap; gap: 5px 0; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .count { left: 20px; top: auto; bottom: 34px; width: auto; display: flex; align-items: baseline; gap: 12px; } .js .count[data-on] { translate: none; } .count b { font-size: 92px; } .cf { margin-right: 3px; } }
+/* 16 Dec 2026 (Ignacio's PDF notes): a headline can carry one plain sentence under it. */
+.net-h small, .compete-h small { display: block; max-width: 30em; margin: .7em auto 0; font-weight: 480; font-size: clamp(18px, 1.5vw, 26px); line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; opacity: .86; }
+.js .net-h small[data-on] { transition-delay: .15s; }
+/* Maya and you have friends in common: the first thing the two talk about. */
+.mutual { position: absolute; z-index: 4; left: 25vw; right: 25vw; top: 31%; display: flex; align-items: center; justify-content: center; gap: 0; margin: 0; font-size: clamp(16px, 1.4vw, 22px); color: #f4eee2; }
+.mutual .cf { width: 38px; height: 38px; margin-right: -8px; box-shadow: 0 0 0 3px #0b0a0a; }
+.mutual b { margin: 0 .4em 0 1em; font-weight: 640; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .net-h small, .compete-h small { margin-left: 0; font-size: 17px; }
+  .mutual { left: 18px; right: 62px; top: calc(63% - 23svh); justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* 17 Dec 2026, Ignacio: one check, "All profiles are verified to the highest standard." A longer line, so it wraps. */
+.checks p { align-items: flex-start; line-height: 1.05; } .checks svg { margin-top: .05em; }
+
+/* 23 Dec 2026, Ignacio's open notes. The offers are photographs of the trips themselves, not little screens. */
+.prints { position: absolute; z-index: 4; left: max(4vw, calc((100vw - 1440px) / 2)); right: max(7vw, calc((100vw - 1440px) / 2)); top: 30svh; bottom: 4svh; display: grid; grid-template: 1fr 1fr / 1fr .78fr 1fr; gap: 2.4svh 2.6vw; }
+.print { position: relative; min-height: 0; overflow: hidden; border-radius: 22px; background: #1b1a1b; rotate: var(--r); opacity: 0; translate: var(--x) 12svh; scale: 1.25; transition: opacity .25s, translate .9s var(--spring), scale .9s var(--spring); }
+.print.lit { opacity: 1; translate: none; scale: 1; }
+.print:nth-of-type(1) { grid-area: 1 / 1; --r: -1.6deg; --x: -14vw; } .print:nth-of-type(2) { grid-area: 1 / 3; --r: 1.4deg; --x: 14vw; } .print:nth-of-type(3) { grid-area: 2 / 1; --r: 1.2deg; --x: -14vw; } .print:nth-of-type(4) { grid-area: 2 / 3; --r: -1.4deg; --x: 14vw; }
+.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); } .print.human img { filter: grayscale(1) brightness(1.4); }
+.print::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #000d, #0007 38%, transparent 66%); }
+.print figcaption { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 16px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 12px; letter-spacing: -.03em; }
+.print b { font-weight: 660; font-size: clamp(18px, 1.9vw, 32px); line-height: 1.05; } .print strong { font-weight: 700; font-size: clamp(26px, 3vw, 50px); line-height: .9; letter-spacing: -.05em; }
+.print span { grid-column: 1 / -1; color: #ffffffd0; font-size: clamp(13px, 1.1vw, 18px); letter-spacing: -.01em; }
+
+/* The four vote: each face travels to its offer (planning.js, drawChoose). */
+.voters .face { position: absolute; z-index: 6; left: 0; top: 0; margin: 0; border: 0; filter: none; box-shadow: 0 0 0 4px var(--c); will-change: transform; }
+.tally { position: absolute; z-index: 5; left: 50%; top: 27svh; transform: translate(-50%, -50%); padding: .3em .9em .42em; border-radius: 99px; background: var(--pink); font-weight: 640; font-size: clamp(20px, 2.1vw, 36px); letter-spacing: -.035em; white-space: nowrap; }
+.sc-choose .bids { top: 36svh; grid-template-columns: repeat(4, 1fr); gap: 1.4vw; } .sc-choose .bid { height: 100%; }
+.film .sc-choose .bid h3 { font-size: clamp(17px, 1.55vw, 27px); } .sc-choose .bid > div { padding: clamp(14px, 1.3vw, 22px); } .sc-choose .bid p { margin-bottom: 12px; }
+.seats { display: flex; gap: 12px; min-height: 48px; padding-left: 4px; } .seats i { width: 46px; height: 46px; }
+.chosen .win { box-shadow: 0 0 0 6px var(--pink); }
+
+.sc-price .stage::after { content: ""; position: absolute; inset: 0; background: #0b0a0a94; } .sc-price .price-h em { white-space: nowrap; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .prints { left: 20px; right: 58px; top: 21svh; bottom: 18px; grid-template: 1fr auto 1fr / 1fr 1fr; gap: 12px; }
+  .print { border-radius: 16px; } .print:nth-of-type(2) { grid-area: 1 / 2; } .print:nth-of-type(3) { grid-area: 3 / 1; } .print:nth-of-type(4) { grid-area: 3 / 2; }
+  .print figcaption { grid-template-columns: 1fr; left: 12px; right: 10px; bottom: 11px; } .print b { font-size: 16px; } .print strong { grid-row: 1; font-size: 28px; }
+  .tally { left: 20px; top: 23.5svh; transform: translateY(-50%); }
+  .sc-choose .bids { top: 29svh; grid-template-columns: 1fr; gap: 9px; } .film .sc-choose .bid h3 { font-size: 17px; } .sc-choose .bid > div { padding: 10px 13px; } .sc-choose .bid p { margin: 2px 0 8px; }
+  .seats { min-height: 32px; gap: 9px; } .seats i { width: 32px; height: 32px; }
+  .sc.sc-price .stage::after { background: #0b0a0a94; } .sc-price .price-h { padding: 0 62px 0 20px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .print { translate: none; scale: 1; transition: opacity .2s; } }
+
+/* The vote opens on the film of the four with their hands up; it darkens as the offers come in. */
+.vote-dim { position: absolute; inset: 0; z-index: 1; background: #0b0a0ae8; opacity: 0; } .sc-choose .clip { object-position: 50% 60%; }
+.sc-choose .bids { z-index: 2; }
+/* On a phone the film is a band across the middle, so that at least three of the four are in it. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .sc-choose .clip { top: 27%; height: 52%; object-position: 36% 50%; background: none; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); } }

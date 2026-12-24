@@ -1,0 +1,118 @@
+/* Home's own layout, loaded after every other stylesheet so these rules win over the sample app's defaults. */
+/* Home, 1 Dec 2026. Three identical buttons in one column: the two surveys and "Leave a thought". */
+.welcome-actions { display: grid; gap: 12px; width: min(100%, 25rem); margin-top: clamp(22px, 2.7vw, 38px); }
+.welcome-actions .welcome-cta { display: flex; justify-content: space-between; }
+
+/* The scenery runs to the right edge of the window and fills the first screen from the header down,
+   with the phone large in it. The words keep the calm paper on the left, so they stay easy to read. */
+@media (min-width: 721px) {
+  .welcome-grid {
+    width: 100%; max-width: none; margin: 0;
+    padding: 0 0 0 max(clamp(20px, 4.5vw, 72px), calc((100vw - 1360px) / 2));
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    min-height: calc(100svh - 77px);
+    align-items: stretch;
+  }
+  .welcome-copy { align-self: center; padding-block: 32px; }
+  #app-preview { border-radius: 0; display: grid; align-items: center; }
+  #app-preview #how { border-radius: 0; padding-block: 24px; background: none; }
+  #app-preview .app-frame { width: min(100%, 360px, calc((100svh - 350px) / 1.72)); --phone-height: min(172cqi, calc(100svh - 330px)); }
+  .site-header { border-bottom-color: transparent; }
+}
+/* On a phone the picture stays a rounded card under the words, and the phone fills the width. */
+@media (max-width: 720px) {
+  #app-preview .app-frame { width: min(100%, 330px); --phone-height: min(172cqi, 600px); }
+}
+
+/* Grade the ink and the moving details together so they read as one printed scene. */
+#app-preview { container: scenery / inline-size; }
+.preview-scenery {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+  pointer-events: none; --sunlight: #ffc574; --shade: #3fa77d;
+  /* A short clear margin and a zero-slope start let the paper continue inside the art. */
+  --feather: clamp(5rem, 34cqi, 24rem);
+  mask-image: linear-gradient(to right, var(--ink-fade));
+}
+@media (min-width: 721px) {
+  /* The ramp reaches half opacity 55.08% of the way in. Align that point with the page center. */
+  .preview-scenery { left: auto; width: calc(50vw + var(--feather) * .5508); }
+}
+/* The two nested masks multiply at the corner. Both approach full ink gradually. */
+.preview-scenery, .scenery-frame {
+  --ink-fade: transparent 0 calc(var(--feather) * .075),
+    rgb(0 0 0 / .015) calc(var(--feather) * .16),
+    rgb(0 0 0 / .075) calc(var(--feather) * .26),
+    rgb(0 0 0 / .22) calc(var(--feather) * .39),
+    rgb(0 0 0 / .48) calc(var(--feather) * .54),
+    rgb(0 0 0 / .74) calc(var(--feather) * .68),
+    rgb(0 0 0 / .91) calc(var(--feather) * .81),
+    rgb(0 0 0 / .985) calc(var(--feather) * .93),
+    black var(--feather);
+}
+.preview-scenery[data-light="evening"] { --sunlight: #ffb57d; --shade: #a44c7d; }
+.preview-scenery[data-light="alpine"] { --sunlight: #ffdc97; --shade: #428f89; }
+.preview-scenery[data-light="courtyard"] { --sunlight: #ffc38c; --shade: #b35368; }
+.scenery-frame {
+  position: relative; width: 100%; height: 100%;
+  --feather: clamp(9rem, 39%, 30rem);
+  mask-image: linear-gradient(to bottom, var(--ink-fade));
+}
+.scenery-art { position: absolute; inset: 0; overflow: hidden; isolation: isolate; filter: saturate(1.13) contrast(1.035); }
+.scenery-art img, .scenery-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scenery-art img { object-fit: cover; object-position: center; }
+.scenery-art::before, .scenery-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.scenery-art::before {
+  z-index: 1; opacity: .31; mix-blend-mode: soft-light;
+  background: linear-gradient(145deg, var(--sunlight), transparent 49%, var(--shade));
+}
+.scenery-art::after { z-index: 2; opacity: 0; background: radial-gradient(ellipse at 29% 56%, transparent 12%, var(--site-paper) 77%); }
+.scenery-pending .scenery-art { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .scenery-arriving .scenery-art { animation: scenery-appear 1.65s cubic-bezier(.27,.05,.22,1) both; }
+  .scenery-arriving .scenery-art::after { animation: scenery-lift 1.65s ease-out both; }
+  @keyframes scenery-appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scenery-lift { from { opacity: .9; } to { opacity: 0; } }
+}
+.scenery-motion {
+  position: absolute; z-index: 1; bottom: 12px; right: 12px; width: 44px; height: 44px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  color: #38252d; background: transparent; cursor: pointer;
+}
+.scenery-motion::before {
+  content: ""; position: absolute; inset: 7px; background: #f9f2e4ed;
+  border: 1px solid #46332b35; border-radius: inherit;
+}
+.scenery-motion span { position: relative; width: 8px; height: 10px; border-inline: 3px solid currentColor; box-sizing: content-box; }
+.scenery-motion[data-paused="true"] span { width: 0; height: 0; border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; margin-left: 2px; }
+.scenery-motion:hover::before { background: #fffaf1; }
+.scenery-motion:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+#app-preview #how { background: none; }
+#app-preview #tabs-heading { font-size: clamp(1.25rem, 3cqi, 1.45rem); margin: 0 0 6px; }
+#app-preview .preview-intro { isolation: isolate; margin: 0 auto 18px; }
+#app-preview .mockup-note {
+  position: relative; max-width: 23rem; margin: 0 auto; color: #38252d;
+  font-size: .9375rem; line-height: 1.4; text-wrap: balance;
+}
+
+/* A feathered patch of paper follows the copy when it wraps over darker scenery. */
+#app-preview .mockup-note::before {
+  content: ""; position: absolute; z-index: -1; inset: -2rem -.8rem -.4rem;
+  border-radius: 35%; background: color-mix(in srgb, var(--site-paper) 57%, transparent); filter: blur(12px); pointer-events: none;
+}
+
+/* Frame each portrait through the full height of the phone, bringing the subject up into view. */
+@container scenery (max-width: 500px) {
+  .preview-scenery { --feather: clamp(3.75rem, 23cqi, 6rem); }
+  .scenery-frame { --feather: 10.25rem; }
+  .scenery-art img { top: var(--portrait-offset, 0%); height: calc(100% - var(--portrait-offset, 0%)); }
+  .scenery-motion { top: 7px; bottom: auto; right: 7px; }
+  #app-preview #how { align-self: start; padding-block: 18px 22px; }
+  #app-preview .preview-intro { min-height: clamp(13rem, 61cqi, 16rem); margin-bottom: 0; }
+}
+@media (max-width: 500px) {
+  #app-preview { margin-inline: -8px; }
+  #app-preview #how { padding-inline: 16px; }
+}
+/* Home's plan flag (home-flags.js), at the foot of the background beside the pause button. */
+#app-preview .plan-flag-home { left: auto; right: 64px; bottom: 16px; max-width: min(26rem, 70%); }
+@media (max-width: 720px) { #app-preview .plan-flag-home { right: 12px; left: 12px; bottom: auto; top: 12px; max-width: none; } }

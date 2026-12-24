@@ -1,0 +1,61 @@
+/* Wilder's typeface for the menu on every page (Home loads no other copy of it). */
+@font-face { font-family: WilderOutfit; src: url("film/outfit.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+/* Pages start flush with the window edge (the browser adds an 8px margin by default). */
+/* Trial paper, 3 Dec 2026: one step less yellow than #f2e5cf. Not a lock. */
+:root { --site-paper: #f6f2ea; background: var(--site-paper); }
+body { margin: 0; background: var(--site-paper); }
+/* The one header every page shares: the Wilder mark on the left, the page names on the right.
+   The page you are on is heavier and pink. No box, pill, or filled chip (Ines, 3 Dec 2026).
+   It is a plain block at the top of the page, so on the story page it scrolls away with the page. */
+.site-header {
+  box-sizing: border-box;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  width: min(100% - clamp(40px, 9vw, 144px), 1360px); min-height: 76px; margin-inline: auto;
+  border-bottom: 1px solid #d6cabb;
+  color: #2b1219; font-family: WilderOutfit, Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-header .welcome-brand { display: inline-flex; gap: 5px; align-items: center; font-size: 30px; font-weight: 720; letter-spacing: -.075em; }
+.site-header .welcome-brand i { display: block; width: 40px; height: 40px; background: #e83d72; mask: url("assets/n1.svg") center/contain no-repeat; }
+.site-header nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 42px); }
+.site-header nav a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 550; border-bottom: 3px solid transparent; box-sizing: border-box; }
+.site-header nav a:hover { border-bottom-color: #d6cabb; }
+.site-header nav a[aria-current="page"] { border-bottom-color: #EC4274; }
+.site-header a:focus-visible { outline: 3px solid #2b7051; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .site-header { min-height: 56px; }
+  .site-header .welcome-brand { font-size: 24px; gap: 1px; }
+  .site-header .welcome-brand i { width: 32px; height: 32px; }
+  .site-header nav { gap: clamp(10px, 3vw, 16px); }
+  .site-header nav a { font-size: 13px; }
+}
+@media (max-width: 365px) { .site-header { width: calc(100% - 28px); } .site-header nav { gap: 9px; } }
+
+/* 3 Dec 2026: Ines. The boxes are gone. The page you are on is heavier type in pink.
+   The words stay large enough to read and tall enough to tap. */
+.site-header nav { gap: clamp(16px, 2.2vw, 32px); }
+.site-header nav a { min-height: 44px; padding: 0 2px; border: 0; border-radius: 0; background: none;
+  font-size: 18px; font-weight: 520; letter-spacing: -.01em; color: #2b1219;
+  transition: color .2s ease; }
+.site-header nav a:hover { background: none; border-bottom-color: transparent; color: #EC4274; }
+.site-header nav a[aria-current="page"] { background: none; border-bottom-color: transparent; color: #EC4274; font-weight: 780; }
+@media (max-width: 720px) {
+  .site-header nav { gap: 12px; }
+  .site-header nav a { padding: 0 2px; font-size: 15px; min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .site-header .welcome-brand { font-size: 0; gap: 0; }
+  .site-header nav a { padding: 0 9px; font-size: 14px; }
+}
+/* The same bar closes the story page, with a line above it instead of below. */
+.site-end { border-bottom: 0; border-top: 1px solid #d6cabb; min-height: 96px; margin-top: 40px; }
+/* "See it in action" is too long for a phone's menu, so phones show "In action". Labels never wrap. */
+.site-header nav a { white-space: nowrap; }
+.site-header .nav-short { display: none; }
+@media (max-width: 720px) { .site-header .nav-long { display: none; } .site-header .nav-short { display: inline; } }
+@media (max-width: 560px) { .site-header nav { gap: 0; } .site-header nav a { padding: 0 7px; font-size: 13.5px; } }
+@media (max-width: 375px) { .site-header nav a { padding: 0 5px; font-size: 13px; } }
+@media (max-width: 340px) {
+  .site-header { width: calc(100% - 16px); gap: 4px; }
+  .site-header nav a { padding-inline: 3px; }
+}

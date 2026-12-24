@@ -1,0 +1,221 @@
+/* The Home tour (home-guide.js). A slideshow: a sentence, an arrow, and Next. */
+
+.hg-again, .home-guide .hg-end {
+  margin: 0;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: #2b1219;
+  cursor: pointer;
+  font: 560 .9375rem/1 WilderOutfit, Outfit, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.hg-again:hover, .home-guide .hg-end:hover { color: #ec4274; }
+.hg-again:focus-visible, .home-guide .hg-end:focus-visible, .home-guide .hg-next:focus-visible {
+  outline: 3px solid #ec4274;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.hg-again { display: block; margin: 8px auto 0; }
+
+/* The sentence that changes as the phone changes, sitting where the mock-up note sits. */
+.home-guide {
+  position: relative;
+  z-index: 1;
+  max-width: 26rem;
+  margin: 12px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.home-guide[hidden] { display: none !important; }
+.home-guide::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.4rem -.9rem -.5rem;
+  border-radius: 40%;
+  background: color-mix(in srgb, var(--site-paper) 72%, transparent);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.home-guide .hg-line {
+  margin: 0;
+  color: #2b1219;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.home-guide .hg-track {
+  width: 76px;
+  height: 3px;
+  border-radius: 2px;
+  background: #2b121926;
+  overflow: hidden;
+}
+.home-guide .hg-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ec4274;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.home-guide .hg-actions { display: flex; align-items: center; gap: 14px; }
+.home-guide .hg-next {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #2b1219;
+  color: #fbf5ea;
+  cursor: pointer;
+  font: 640 .875rem/1 WilderOutfit, Outfit, system-ui, sans-serif;
+}
+.home-guide .hg-next:hover { background: #ec4274; }
+
+/* A curve from the sentence to the thing this step is about. It never takes the click. */
+.hg-arrow {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hg-arrow[hidden] { display: none !important; }
+.hg-arrow .hg-shaft {
+  fill: none;
+  stroke: #ec4274;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.hg-arrow .hg-head,
+.hg-arrow .hg-tail { fill: #ec4274; }
+#app-preview [data-cal-grid].hg-target {
+  outline: 1.5px solid #ec4274;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-guide .hg-track i { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-guide .hg-track i { transition: none; }
+}
+@media print {
+  .home-guide, .hg-again, .hg-arrow { display: none !important; }
+  #app-preview [data-cal-grid].hg-target { outline: none; }
+}
+
+/* 5 Dec 2026: step count, four chapters and Back, so a visitor always knows where they are in the tour. */
+.home-guide .hg-step {
+  margin: 0;
+  color: #2b121999;
+  font: 600 .75rem/1 WilderOutfit, Outfit, system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.home-guide .hg-chapters {
+  display: flex;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.home-guide .hg-chapters button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #2b121980;
+  cursor: pointer;
+  font: 560 .8125rem/1.2 WilderOutfit, Outfit, system-ui, sans-serif;
+}
+.home-guide .hg-chapters button:hover { color: #2b1219; }
+.home-guide .hg-chapters button.is-on { color: #ec4274; font-weight: 720; }
+.home-guide .hg-chapters button:focus-visible,
+.home-guide .hg-back:focus-visible { outline: 3px solid #ec4274; outline-offset: 3px; border-radius: 6px; }
+.home-guide .hg-back {
+  padding: 7px 12px;
+  border: 1.5px solid #2b121933;
+  border-radius: 999px;
+  background: transparent;
+  color: #2b1219;
+  cursor: pointer;
+  font: 600 .875rem/1 WilderOutfit, Outfit, system-ui, sans-serif;
+}
+.home-guide .hg-back:disabled { opacity: .35; cursor: default; }
+.home-guide .hg-back:not(:disabled):hover { border-color: #ec4274; color: #ec4274; }
+/* Every pointed-at thing gets the same thin pink ring, not only the calendar. */
+#app-preview .hg-target {
+  outline: 1.5px solid #ec4274;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app-preview .hg-target { animation: hg-ring 1.6s cubic-bezier(.2,.7,.2,1) 1; }
+  @keyframes hg-ring { from { outline-offset: 10px; outline-color: transparent; } to { outline-offset: 3px; } }
+}
+.home-guide .hg-where { display: flex; align-items: baseline; gap: 14px; }
+.home-guide .hg-where .hg-step { font-size: .6875rem; }
+.home-guide { gap: 8px; }
+/* The chapters and "n of 13" say where the tour is, so the thin bar is no longer drawn. */
+.home-guide .hg-track { display: none; }
+@media (max-width: 420px) { .home-guide .hg-chapters { gap: 4px 12px; } .home-guide .hg-where .hg-step { display: none; } }
+
+/* 16 Dec 2026, Ignacio: "This GUI of a guided tour looks like shit." The tour becomes one quiet card: the sentence
+   large, the four chapters as a segmented bar with their names, Back and Next as round buttons, End as a small link. */
+.home-guide { max-width: 30rem; margin: 22px auto 0; padding: 20px 22px 16px; gap: 14px; border-radius: 22px; background: #fffdf8; box-shadow: 0 1px 0 #2b12190d, 0 18px 50px -18px #2b121940; justify-items: stretch; text-align: left; }
+.home-guide::before { display: none; }
+.home-guide .hg-line { font-size: 1.1875rem; font-weight: 540; line-height: 1.38; letter-spacing: -.012em; text-wrap: pretty; min-height: 2.76em; }
+.home-guide .hg-where { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; }
+.home-guide .hg-chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; justify-content: stretch; }
+.home-guide .hg-chapters button { width: 100%; display: grid; gap: 7px; padding: 0; text-align: left; font: 560 .75rem/1.1 WilderOutfit, Outfit, system-ui, sans-serif; color: #2b121973; }
+.home-guide .hg-chapters button::before { content: ""; height: 3px; border-radius: 2px; background: #2b12191f; transition: background .3s; }
+.home-guide .hg-chapters button.is-on { color: #2b1219; font-weight: 640; }
+.home-guide .hg-chapters button.is-on::before { background: #ec4274; }
+.home-guide .hg-where .hg-step { font-size: .6875rem; color: #2b121966; }
+.home-guide .hg-actions { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.home-guide .hg-actions .hg-end { grid-column: 2; grid-row: 1; justify-self: center; font-size: .8125rem; color: #2b121980; text-decoration: none; }
+.home-guide .hg-actions .hg-end:hover { color: #ec4274; }
+.home-guide .hg-back { grid-column: 1; grid-row: 1; padding: 11px 16px; font-size: .875rem; }
+.home-guide .hg-next { grid-column: 3; grid-row: 1; padding: 12px 22px; background: #ec4274; color: #fff; font-size: .9375rem; box-shadow: 0 6px 18px -6px #ec427499; }
+.home-guide .hg-next:hover { background: #d92e62; }
+@media (max-width: 420px) { .home-guide { padding: 16px 16px 12px; border-radius: 18px; } .home-guide .hg-line { font-size: 1.0625rem; } }
+
+/* 17 Dec 2026, Ignacio's notes on the development PDF: "move to the side", "make it appear (fade in)", and play it
+   through on a MacBook-sized screen. On a wide screen the card sits to the left of the phone, level with its screen;
+   on a narrow one it stays above the phone. It fades and rises in, and each new sentence fades in. */
+.home-guide { opacity: 0; translate: 0 14px; transition: opacity .6s cubic-bezier(.2, .7, .2, 1), translate .8s cubic-bezier(.2, .7, .2, 1); }
+.home-guide.hg-in { opacity: 1; translate: none; }
+@keyframes hg-swap { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: none; } }
+.home-guide .hg-line.hg-swap { animation: hg-swap .45s cubic-bezier(.2, .7, .2, 1); }
+@media (min-width: 1100px) {
+  .try .preview-intro { position: static; }
+  .try .home-guide {
+    position: absolute; z-index: 5; margin: 0;
+    top: var(--hg-top, 40%);
+    right: calc(50% + 180px + clamp(48px, 5vw, 96px));
+    width: min(27rem, calc(50% - 180px - clamp(48px, 5vw, 96px) - 32px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-guide { transition: none; translate: none; }
+  .home-guide .hg-line.hg-swap { animation: none; }
+}
+
+/* "This is not part of the app" (Ignacio, 17 Dec 2026): the result of marking days moved out of the phone (tabs.js).
+   Beside the phone on a wide screen, under it on a narrow one. */
+#app-preview .tabs-row > li { position: relative; }
+#app-preview .demo-result.demo-result-outside { margin-top: 16px; box-shadow: 0 18px 50px -18px #2b121940; border-radius: 18px; }
+#app-preview .demo-result.demo-result-outside[hidden] { display: none; }
+#app-preview .demo-result-outside .demo-message { padding: 12px 14px 6px; }
+@media (min-width: 1100px) {
+  #app-preview .demo-result.demo-result-outside { position: absolute; margin: 0; left: calc(100% + clamp(48px, 5vw, 96px)); top: 30%; width: min(300px, calc(50vw - 180px - 120px)); }
+}

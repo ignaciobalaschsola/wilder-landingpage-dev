@@ -1,0 +1,101 @@
+#app-preview .profile-screen {
+  padding: 14px 13px 10px;
+  overscroll-behavior: auto;
+}
+
+#app-preview .profile-cover {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 100px;
+  padding: 12px;
+  margin-bottom: 7px;
+  border-radius: 17px;
+  color: #fffaf3;
+  background: linear-gradient(0deg, #19312fe8, #19312f15), url("img/preview-scenes/story-mountains.svg") center 48% / cover;
+}
+
+#app-preview .profile-cover h4 { font-size: 24px; }
+#app-preview .profile-cover p { font-size: 13px; }
+#app-preview .profile-avatar, #app-preview .profile-family span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 650;
+}
+#app-preview .profile-avatar { width: 42px; height: 42px; background: #e8b3a5; color: #472834; font-size: 23px; }
+
+#app-preview .profile-item {
+  border-bottom: 1px solid #e0d5c6;
+}
+#app-preview .profile-item:last-child { border-bottom: 0; }
+#app-preview .profile-item > summary {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  min-height: 48px;
+  padding: 7px 23px 7px 5px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 610;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#app-preview .profile-item > summary::-webkit-details-marker { display: none; }
+#app-preview .profile-item > summary::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  border: solid var(--plum);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+#app-preview .profile-item > summary small, #app-preview .profile-muted {
+  color: #63534c;
+  font-size: 13px;
+  font-weight: 440;
+}
+#app-preview .profile-item > summary:hover { background-color: #f0e5d7; }
+#app-preview .profile-screen :is(summary,button):focus-visible { outline: 3px solid #287150; outline-offset: -3px; }
+#app-preview .profile-interactive .profile-item[open] { border: 0; }
+#app-preview .profile-interactive .profile-item[open] > summary { display: none; }
+
+#app-preview .profile-page { padding: 0 3px 8px; }
+#app-preview .profile-page h4 { margin: 0 0 8px; font-size: 23px; }
+#app-preview .profile-page h4:focus { outline: none; }
+#app-preview .profile-page h5 { margin: 16px 0 3px; font-size: 15px; }
+#app-preview .profile-page .profile-score { color: #48362b; }
+#app-preview .profile-score strong { font-size: 26px; letter-spacing: -.05em; }
+#app-preview .profile-score span { color: #98224a; font-size: 20px; }
+#app-preview .profile-notes, #app-preview .profile-family {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#app-preview .profile-notes li {
+  padding: 9px 10px;
+  margin-top: 6px;
+  border-left: 3px solid #c2cabb;
+  border-radius: 0 9px 9px 0;
+  background: #fffaf2;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#app-preview .profile-status { margin: 8px 0; font-weight: 650; color: #276047; }
+#app-preview .profile-accounts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+#app-preview .profile-accounts dd { margin: 0; color: #276047; }
+#app-preview .profile-family li { display: flex; align-items: center; gap: 9px; margin: 8px 0; }
+#app-preview .profile-family span { width: 30px; height: 30px; color: #302530; background: #a7c4e5; }
+#app-preview .profile-family li:nth-child(2) span { background: #efb18e; }
+#app-preview .profile-family li:nth-child(3) span { background: #abcec7; }
+#app-preview .profile-family li:nth-child(4) span { background: #e6ce86; }

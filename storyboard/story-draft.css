@@ -1,0 +1,28 @@
+/* story-draft.html: rough frames that hold the screen while the scroll moves through them. */
+.sd { position: relative; }
+.sd-flag { position: sticky; top: 64px; z-index: 5; width: fit-content; margin: 0 auto; padding: 6px 14px; border-radius: 999px; background: #2b1219; color: #fbf5ea; font: 560 .8rem/1.3 WilderOutfit, Outfit, system-ui, sans-serif; text-align: center; max-width: 92vw; }
+.sd-flag a { color: #ffb3c8; }
+.sd-shot { position: relative; height: calc(100svh * (1 + var(--len, 1.5))); }
+.sd-stick { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #111; }
+.sd-pic { position: absolute; inset: 0; transform: scale(calc(1.02 + var(--t, 0) * .1)); transform-origin: 50% 45%; opacity: calc(.25 + var(--in, 1) * .75); }
+.sd-pic svg { width: 100%; height: 100%; display: block; }
+.sd-copy { position: absolute; left: clamp(20px, 5vw, 80px); bottom: clamp(28px, 8vh, 90px); max-width: min(36rem, 80vw); color: #fff; text-shadow: 0 2px 24px #000c; transform: translateY(calc((1 - var(--in, 1)) * 40px)); opacity: var(--in, 1); }
+.sd-copy h2 { margin: 0; font: 700 clamp(2rem, 5vw, 4.2rem)/1.02 WilderOutfit, Outfit, system-ui, sans-serif; letter-spacing: -.03em; }
+.sd-act { margin: 0 0 10px; font: 700 .8rem/1 WilderOutfit, Outfit, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ffb3c8; }
+.sd-app { position: absolute; right: clamp(16px, 6vw, 110px); top: 50%; display: grid; gap: 4px; min-width: 15rem; padding: 16px 18px; border-radius: 22px; background: #fff; color: #2b1219; box-shadow: 0 30px 60px -20px #000, 0 0 0 2px #ec4274; font: 500 1rem/1.3 WilderOutfit, Outfit, system-ui, sans-serif; opacity: var(--card, 1); transform: translateY(calc(-50% + (1 - var(--card, 1)) * 60px)) scale(calc(.94 + var(--card, 1) * .06)); }
+.sd-app b { color: #ec4274; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; }
+.sd-app-swipe { background: #ec4274; color: #fff; } .sd-app-swipe b { color: #fff; }
+.sd-app-tabs { background: #2b1219; color: #fff; } .sd-app-tabs b { color: #fff; }
+.sd-app-threads span:nth-child(2) { color: #3b6fd8; } .sd-app-threads span:nth-child(3) { color: #e07a2e; } .sd-app-threads span:nth-child(4) { color: #1f9a8a; }
+@media (max-width: 720px) { .sd-app { top: 16%; right: 16px; min-width: 0; max-width: 70vw; transform: translateY(calc((1 - var(--card, 1)) * 40px)); } }
+.sd-end { padding: clamp(80px, 14vh, 160px) clamp(20px, 5vw, 80px); text-align: center; display: grid; justify-items: center; gap: 18px; }
+.sd-mission { margin: 0; max-width: 46rem; font: 650 clamp(1.5rem, 3vw, 2.4rem)/1.2 WilderOutfit, Outfit, system-ui, sans-serif; letter-spacing: -.02em; color: #2b1219; }
+.sd-mission em { font-style: normal; color: #ec4274; }
+.sd-cta { display: inline-flex; gap: 12px; }
+.sd-pic video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+.has-clip .sd-pic { transform: none; }
+/* Tall screens: the whole frame as a band across the middle, the app card under it, the line at the foot. */
+@media (max-aspect-ratio: 1/1) {
+  .sd-pic { inset: 18% 0 auto; height: 40%; }
+  .sd-app { top: 60%; right: 16px; }
+}

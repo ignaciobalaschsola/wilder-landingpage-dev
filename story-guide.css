@@ -1,0 +1,58 @@
+/* The story guide (story-guide.js): a slim upright bar on the right edge, centred top to bottom. */
+.story-guide {
+  --sg-ink: #2b1219; --sg-pink: #EC4274; --sg-paper: #fbf5eaeb;
+  position: fixed; z-index: 30; right: clamp(8px, 1.4vw, 22px); top: 50%; transform: translateY(-50%);
+  width: 46px; padding: 14px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  border: 1px solid #ad977c; border-radius: 24px; background: var(--sg-paper);
+  box-shadow: 0 6px 20px #2b121914; backdrop-filter: blur(6px);
+  color: var(--sg-ink); font-family: WilderOutfit, Outfit, system-ui, sans-serif;
+}
+.story-guide .sg-label {
+  margin: 0; writing-mode: vertical-rl; font-size: 12px; font-weight: 640; letter-spacing: .14em; text-transform: uppercase;
+}
+.story-guide .sg-track {
+  position: relative; width: 4px; height: clamp(70px, 16vh, 150px); border-radius: 2px; background: #2b121922; cursor: pointer;
+}
+.story-guide .sg-track::before { content: ""; position: absolute; inset: -6px -10px; }   /* a wider target to click */
+.story-guide .sg-track i {
+  position: absolute; inset: 0; border-radius: inherit; background: var(--sg-pink); transform: scaleY(0); transform-origin: top;
+}
+/* A small arrow that drops downward: the direction to read in. */
+.story-guide .sg-arrow {
+  width: 12px; height: 12px; border: solid var(--sg-ink); border-width: 0 2.5px 2.5px 0; border-radius: 1px;
+  transform: translateY(-3px) rotate(45deg);
+}
+.story-guide.sg-nudge .sg-arrow, .story-guide.sg-playing .sg-arrow { animation: sg-drop 1.4s ease-in-out infinite; }
+.story-guide.sg-end .sg-arrow { visibility: hidden; }
+@keyframes sg-drop { 0%, 100% { transform: translateY(-3px) rotate(45deg); opacity: 1; } 60% { transform: translateY(5px) rotate(45deg); opacity: .35; } }
+.story-guide button {
+  appearance: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  font: 650 13px/1 WilderOutfit, Outfit, system-ui, sans-serif; color: var(--sg-ink); background: transparent; cursor: pointer;
+}
+.story-guide .sg-play { background: var(--sg-ink); color: #fff; }
+.story-guide .sg-play i { width: 11px; height: 12px; margin-left: 2px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.story-guide.sg-playing .sg-play i { margin: 0; clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.story-guide .sg-speed:hover, .story-guide .sg-speed:focus-visible { background: #2b121914; }
+.story-guide :focus-visible { outline: 3px solid var(--sg-pink); outline-offset: 2px; }
+/* The first-visit note, to the left of the bar. It leaves once the reader has scrolled or pressed play. */
+.story-guide .sg-hint {
+  position: absolute; right: calc(100% + 12px); top: 50%; width: 210px; margin: 0; padding: 12px 14px; transform: translateY(-50%);
+  border-radius: 14px; background: var(--sg-ink); color: #fbf5ea; font-size: 14px; line-height: 1.35;
+  transition: opacity .4s, transform .4s;
+}
+.story-guide .sg-hint b { display: block; color: #ff8fb0; font-weight: 680; }
+.story-guide .sg-hint::after {
+  content: ""; position: absolute; left: 100%; top: 50%; border: 7px solid transparent; border-left-color: var(--sg-ink); transform: translateY(-50%);
+}
+.story-guide .sg-hint.sg-gone { opacity: 0; transform: translate(10px, -50%); pointer-events: none; }
+@media (max-width: 640px) {
+  .story-guide { width: 38px; padding: 10px 0 6px; gap: 8px; right: 6px; }
+  .story-guide .sg-label { font-size: 10px; }
+  .story-guide button { width: 30px; height: 30px; font-size: 11px; }
+  .story-guide .sg-hint { width: 170px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-guide .sg-arrow { animation: none !important; }
+  .story-guide .sg-hint { transition: none; }
+}
+@media print { .story-guide { display: none; } }

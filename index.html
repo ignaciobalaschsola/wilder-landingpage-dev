@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2EA">
+  <!-- The page has one look, warm paper, in light and dark mode alike. Saying it supports dark mode tells
+       dark-mode extensions (Noir, Dark Reader) to leave it alone instead of repainting the backgrounds
+       around the drawings. -->
+  <meta name="color-scheme" content="light dark">
+  <title>Wilder — Trips with friends</title>
+  <meta name="description" content="See how Wilder helps friends find shared dates and plan a trip together. Tell our KTH student team about your last group trip.">
+  <meta property="og:title" content="Wilder: a social network for organising travel">
+  <meta property="og:description" content="Help shape Wilder. Tell our KTH student team how you plan trips with friends in a seven-minute survey.">
+  <meta property="og:image" content="https://landingpage.wildertrips.app/img/steps/6.jpg?v=4848d60a6">
+  <link rel="stylesheet" href="style.css?v=20261205r">
+<link rel="stylesheet" href="site-header.css?v=20261203-paper">
+<link rel="icon" href="film/wilder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app-preview.css?v=ec489f2a1">
+  <link rel="stylesheet" href="preview-trips.css?v=fef47d550">
+  <link rel="stylesheet" href="preview-feed.css?v=4991f9706">
+  <link rel="stylesheet" href="preview-prefs.css?v=111a933ce">
+  <link rel="stylesheet" href="preview-profile.css?v=7d32dab11">
+  <link rel="stylesheet" href="preview-calendar.css?v=b4815f517">
+  <link rel="stylesheet" href="survey.css?v=bb71e14fa">
+  <link rel="stylesheet" href="home.css?v=20261205b">
+  <link rel="stylesheet" href="home-photo.css?v=7">
+  <link rel="stylesheet" href="home-guide.css?v=20261217">
+  <link rel="stylesheet" href="waitlist.css?v=1">
+<script>
+// Old links: send a visitor who opens an old address (like /#research) to the page where that part lives now.
+(function(){var to={"#research":"research.html","#idea":"story.html#idea","#friends-at-home":"story.html#friends-at-home","#four-doors":"story.html#four-doors"}[location.hash];if(to)location.replace(to);})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="welcome-brand" href="./" aria-label="Wilder home"><i aria-hidden="true"></i>Wilder</a>
+  <nav aria-label="Wilder pages"><a href="./" aria-current="page">Home</a><a href="story.html"><span class="nav-long">See it in action</span><span class="nav-short">In action</span></a><a href="research.html">Research</a><a href="team.html">Team</a><a href="investors.html">Invest in us</a></nav>
+</header>
+<main id="top">
+<div class="welcome-grid hero">
+  <!-- The film dissolves into the paper: it fades out at the foot (a mask) while three layers blur it more and more. -->
+  <div class="hero-back" aria-hidden="true"><video class="hero-film" poster="film/photos/hero.webp?v=2" muted loop playsinline preload="none" tabindex="-1"></video><i></i><i></i><i></i></div>
+  <section class="welcome-copy" aria-labelledby="welcome-title">
+    <h1 id="welcome-title" class="welcome-statement">A social network for organising travel</h1>
+    <p class="welcome-about">Find dates your friends can make. Choose a trip together and let a travel agency plan the details.</p>
+    <div class="welcome-actions">
+      <a class="welcome-cta" data-survey="travellers" href="https://tally.so/r/1W7G6g">Traveller survey <span aria-hidden="true">→</span></a>
+      <a class="welcome-cta" data-survey="agencies" href="https://tally.so/r/LDW5ky">Travel agency survey <span aria-hidden="true">→</span></a>
+      <a class="welcome-cta" data-survey="thought" href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__SHEHmpUNzU0S0oxVTM2SzdaMUVXMlpLN1IzWE9IRy4u">Leave a thought <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <a class="to-app" href="#app-preview">Try the app <span class="to-app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6.5-6.5L12 19l6.5-6.5"/></svg></span></a>
+</div>
+<div class="try">
+  <div id="app-preview">
+    <section id="how" class="tabs5" aria-labelledby="tabs-heading" aria-describedby="mockup-note">
+        <div class="preview-intro">
+          <h2 id="tabs-heading">Try the app</h2>
+          <p class="mockup-note" id="mockup-note">A simplified mock-up, not the finished app. It’s here to help convey the idea of how Wilder works.</p>
+        </div>
+        <div class="app-frame">
+        <ol class="tabs-row">
+          <li style="--i:0"><div class="tb-phone demo-phone" data-demo-offer hidden>
+              <div class="demo-screen" tabindex="-1">
+                <button class="demo-back" type="button" data-all-trips>← All trips</button>
+                <img class="demo-offer-picture" src="img/preview-scenes/story-mountains.svg" width="660" height="361" alt="" loading="lazy">
+                <p class="demo-eyebrow">Example agency offer</p>
+                <h4>Fjord &amp; coast</h4>
+                <p class="demo-offer-dates">Lofoten · <span data-offer-dates></span></p>
+                <p class="demo-includes">A cabin by the fjord, transfers and a guided coastal walk.</p>
+                <p class="demo-price"><strong>€350</strong> per person</p>
+                <button class="trip-chat-entry" type="button" data-offer-chat>Chat with Ana and Lea</button>
+                <a class="demo-survey" data-survey="travellers" href="https://tally.so/r/1W7G6g">Take the traveller survey →</a>
+              </div>
+            </div>
+            <div class="tb-phone" data-demo-trips>
+              <div class="trip-screen">
+                <header class="trip-head">
+                  <button type="button" class="trip-back" tabindex="0" data-trip-back hidden>← Trips</button>
+                  <h4 data-trip-heading tabindex="-1">Trips</h4>
+                  <button type="button" class="trip-add" tabindex="0" data-trip-new aria-label="Start a trip" hidden>+</button>
+                </header>
+                <div class="trip-tabs" role="tablist" aria-label="Your trips" hidden></div>
+                <div class="trip-scroll" data-trip-body tabindex="0">
+                  <noscript>
+                    <details open><summary>Planning</summary><p>Ski in Åre, surf in Byron Bay or hike in the Annapurna foothills.</p></details>
+                    <details><summary>Invites</summary><p>Nour invited you for live music in Beirut. Laia has a beach weekend in mind on the Costa Brava.</p></details>
+                    <details><summary>Booked</summary><p>A stay on the Costa Brava and a cabin trip in Lofoten.</p></details>
+                    <details><summary>Past</summary><p>Summer nights in Ibiza and early surf sessions in Byron Bay.</p></details>
+                  </noscript>
+                </div>
+                <span class="trip-announce" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <h3>Trips</h3><p>Open a trip to see who’s going, answer an invite or explore the itinerary.</p>
+          </li>
+          <li style="--i:1"><div class="tb-phone demo-phone" data-demo-calendar hidden>
+              <div class="demo-screen cal-screen">
+                <div class="cal-switch" role="group" aria-label="Calendar view">
+                  <button type="button" data-cal-view="availability" aria-pressed="true">Availability</button>
+                  <button type="button" data-cal-view="places" aria-pressed="false">Where I’ll be</button>
+                </div>
+                <p class="cal-month" id="cal-month">July 2027</p>
+                <div class="cal-place-tools" data-place-tools hidden>
+                  <button type="button" class="cal-add" data-place-add>+ Add a place</button>
+                  <div class="cal-place-layout" role="group" aria-label="Planned places layout">
+                    <button type="button" data-place-layout="calendar" aria-label="Show calendar" title="Calendar" aria-pressed="true">
+                      <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8h14M7 3v3m6-3v3M6.5 11h2m3 0h2m-7 3h2"/></svg>
+                    </button>
+                    <button type="button" data-place-layout="list" aria-label="Show list" title="List" aria-pressed="false">
+                      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7.5 5h9m-9 5h9m-9 5h9M3.5 5h.5m-.5 5h.5m-.5 5h.5"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="cal-grid" role="group" aria-labelledby="cal-month" aria-describedby="cal-help" data-cal-grid></div>
+                <ul class="cal-place-list" aria-label="Planned places" data-place-list hidden></ul>
+                <p class="cal-help" id="cal-help">Tap a day, or drag across a few, to say when you could travel.</p>
+                <p class="cal-receipt" role="status" data-place-receipt hidden></p>
+                <p class="cal-receipt" role="status" aria-live="polite" data-cal-receipt></p>
+                <div class="demo-result" data-state="waiting" hidden>
+                  <div class="demo-illustration" aria-hidden="true"></div>
+                  <div class="demo-message" role="status" aria-live="polite" aria-atomic="true">
+                    <strong data-demo-title></strong>
+                    <p data-demo-message></p>
+                  </div>
+                  <button class="demo-offer-link" type="button" data-see-offer hidden>See an example offer →</button>
+                </div>
+                <div class="cal-sheet" role="dialog" aria-labelledby="cal-sheet-title" data-cal-sheet hidden>
+                  <p id="cal-sheet-title" data-cal-sheet-title></p>
+                  <div class="cal-choices">
+                    <button type="button" data-status="can"><i aria-hidden="true"></i>Can travel</button>
+                    <button type="button" data-status="maybe"><i aria-hidden="true"></i>Maybe</button>
+                    <button type="button" data-status="busy"><i aria-hidden="true"></i>Busy</button>
+                    <button type="button" data-status="travelling"><i aria-hidden="true"></i>Travelling</button>
+                    <button type="button" data-status="clear">Clear</button>
+                  </div>
+                </div>
+                <form class="cal-sheet cal-place-sheet" aria-labelledby="cal-place-title" data-place-sheet hidden>
+                  <p id="cal-place-title">Planned place</p>
+                  <label>City and country
+                    <select name="place" required>
+                      <option value="">Choose a place</option>
+                      <option>Åre, Sweden</option><option>Barcelona, Spain</option><option>Beirut, Lebanon</option>
+                      <option>Byron Bay, Australia</option><option>Copenhagen, Denmark</option><option>Gothenburg, Sweden</option>
+                      <option>Ibiza, Spain</option><option>Oslo, Norway</option><option>Stockholm, Sweden</option><option>Svolvær, Norway</option>
+                    </select>
+                  </label>
+                  <div class="cal-place-dates">
+                    <label>First day<input type="date" name="first" min="2027-07-01" max="2027-07-31" required></label>
+                    <label>Last day<input type="date" name="last" min="2027-07-01" max="2027-07-31" required></label>
+                  </div>
+                  <p class="cal-place-error" role="alert" data-place-error></p>
+                  <div class="cal-place-actions"><button type="submit">Save place</button><button type="button" data-place-cancel>Cancel</button></div>
+                  <button type="button" class="cal-remove" data-place-remove hidden>Remove this place</button>
+                </form>
+              </div>
+            </div><div class="tb-phone" role="img" aria-label="The Calendar marks 12–19 October as available and shows an upcoming trip to Lofoten."><div class="tb-screen"><div class="tb-top"><b>Calendar</b></div><p class="tb-seg"><span class=on>Availability</span><span>Where I’ll be</span><span>Want to go</span></p>
+<p class="tb-note">Days marked until 15 November</p><p class="tb-row">Proposed · Marc, Joan · 12–19 October ›</p>
+<p class="tb-month">October 2026</p><div class="tb-cal"><u>M</u><u>T</u><u>W</u><u>T</u><u>F</u><u>S</u><u>S</u><i></i><i></i><i></i><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="sure">12</i><i class="sure">13</i><i class="sure">14</i><i class="sure">15</i><i class="sure">16</i><i class="sure">17</i><i class="sure">18</i><i class="sure">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div>
+<p class="tb-key"><i class="sure"></i>Sure <i class="prob"></i>Probably <i class="poss"></i>Possibly</p>
+<p class="tb-row">Shares being paid · Marc, Joan, Sara · 6–13 November ›</p></div><nav class="tb-bar"><span><i></i>Trips</span><span class=on><i></i>Calendar</span><span><i></i>Feed</span><span><i></i>Prefs</span><span><i></i>Profile</span></nav></div><h3>Calendar</h3><p>Mark when you could go. Wilder lines everyone up and finds the window.</p></li>
+          <li style="--i:2">
+            <div class="tb-phone" data-demo-feed>
+              <div class="tb-screen reel-screen">
+                <div class="reel-header">
+                  <h4>Feed</h4>
+                  <div class="reel-views" aria-label="Feed view" role="group" hidden>
+                    <button type="button" data-reel-view="proposals" aria-pressed="false">Proposals</button>
+                    <button type="button" data-reel-view="reels" aria-pressed="true">Reels</button>
+                    <button type="button" data-reel-view="wishlist" aria-pressed="false">Wishlist</button>
+                  </div>
+                </div>
+                <div class="reel-stage">
+                  <div class="reel-deck" tabindex="0" role="region" aria-label="Travel reels">
+                    <article class="reel-card" aria-label="Hot man’ouché, cold Bonjus">
+                      <img src="img/reels/culture/beirut-breakfast.svg" alt="" width="480" height="600" loading="lazy" style="object-position: center bottom">
+                      <details class="reel-copy">
+                        <summary><span class="reel-caption-text">Squeezed my Bonjus. My shirt got the first sip.</span><span class="reel-more" aria-hidden="true"></span></summary>
+                        <div class="reel-details">
+                          <strong>Hot man’ouché, cold Bonjus</strong>
+                          <p>Beirut, Lebanon</p>
+                          <p>Stop at a neighbourhood bakery for za’atar flatbread and a cold orange Bonjus.</p>
+                          <a href="https://ich.unesco.org/en/RL/al-man-ouche-an-emblematic-culinary-practice-in-lebanon-02000" target="_blank" rel="noopener noreferrer">Local guide ↗</a>
+                        </div>
+                      </details>
+                    </article>
+                    <article class="reel-card" aria-label="The long way down a wave">
+                      <img src="img/reels/sports/byron-surf.svg" alt="" width="480" height="600" loading="lazy">
+                      <details class="reel-copy">
+                        <summary><span class="reel-caption-text">Lea rode the wave. I hugged the board.</span><span class="reel-more" aria-hidden="true"></span></summary>
+                        <div class="reel-details">
+                          <strong>The long way down a wave</strong>
+                          <p>The Pass, Byron Bay, Australia</p>
+                          <p>Watch from The Pass as experienced surfers ride Byron’s long, peeling right-hand wave.</p>
+                          <a href="https://www.visitnsw.com/uk/articles/best-surf-spots-in-nsw" target="_blank" rel="noopener noreferrer">Local guide ↗</a>
+                        </div>
+                      </details>
+                    </article>
+                    <article class="reel-card" aria-label="Pass the tomato">
+                      <img src="img/reels/culture/catalan-tomato.svg" alt="" width="480" height="600" loading="lazy" style="object-position: center bottom">
+                      <details class="reel-copy">
+                        <summary><span class="reel-caption-text">One slice to demonstrate. Three for quality control.</span><span class="reel-more" aria-hidden="true"></span></summary>
+                        <div class="reel-details">
+                          <strong>Pass the tomato</strong>
+                          <p>Costa Brava, Spain</p>
+                          <p>For pa amb tomàquet, rub ripe tomato onto toasted bread, then drizzle it with olive oil.</p>
+                          <a href="https://www.meet.barcelona/en/visit-and-love-it/food-and-drink/catalan-cooking" target="_blank" rel="noopener noreferrer">Local guide ↗</a>
+                        </div>
+                      </details>
+                    </article>
+                  </div>
+                  <div class="reel-actions" aria-label="Current reel" role="group" hidden>
+                    <button type="button" data-reel-like aria-pressed="false">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.25c-1.6-1.25-8.5-5.7-8.5-11.06a4.8 4.8 0 0 1 8.5-3.1 4.8 4.8 0 0 1 8.5 3.1c0 5.36-6.9 9.81-8.5 11.06Z"/></svg>
+                      <span>Like</span>
+                    </button>
+                    <button type="button" data-reel-save aria-pressed="false">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4.25L6 21Z"/></svg>
+                      <span>Save</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="reel-navigator" hidden>
+                  <button type="button" data-reel-play><span class="reel-play-icon" aria-hidden="true"></span><span>Play</span></button>
+                  <button type="button" data-reel-first aria-label="Back to first reel" disabled>↑ First reel</button>
+                  <button type="button" data-reel-prev aria-label="Previous reel">↑</button>
+                  <button type="button" data-reel-next aria-label="Next reel">↓</button>
+                </div>
+                <div class="reel-proposals" hidden></div>
+                <div class="reel-wishlist" hidden><h4>Your wishlist</h4><p data-reel-empty>Save a reel to find it here.</p><div data-reel-saved-items></div></div>
+                <span class="reel-announcement" role="status" aria-atomic="true"></span>
+              </div>
+            </div>
+            <h3>Feed</h3><p>Proposals, reels and your wishlist. Swipe for reels; tap a caption for more.</p>
+          </li>
+          <li style="--i:3">
+            <div class="tb-phone" data-demo-prefs>
+              <div class="prefs-screen">
+                <div class="prefs-header">
+                  <b>Preferences</b>
+                  <div class="prefs-tabs" role="tablist" aria-label="Preference sections" hidden></div>
+                </div>
+                <div class="prefs-body">
+                  <section id="prefs-trips" data-prefs-section="Trips">
+                    <h4>Trips you’d like</h4>
+                    <p class="prefs-hint">Choose how you feel about each kind of trip.</p>
+                    <div class="prefs-kinds">
+                      <div data-kind="hiking" data-choice="like" data-budget="4000"><b>Hiking</b><small>I’d like this</small></div>
+                      <div data-kind="snow" data-choice="like" data-budget="6500"><b>Skiing and snow</b><small>I’d like this</small></div>
+                      <div data-kind="city" data-budget="3000"><b>City breaks</b><small>No preference</small></div>
+                      <div data-kind="museums"><b>Museums</b><small>No preference</small></div>
+                      <div data-kind="food"><b>Food and wine</b><small>No preference</small></div>
+                      <div data-kind="mountains"><b>Mountains</b><small>No preference</small></div>
+                      <div data-kind="country"><b>Countryside</b><small>No preference</small></div>
+                      <div data-kind="nightlife" data-choice="skip"><b>Party and nightlife</b><small>Not for me</small></div>
+                      <div data-kind="beach"><b>Sun and beach</b><small>No preference</small></div>
+                    </div>
+                  </section>
+                  <section id="prefs-people" data-prefs-section="People">
+                    <h4>People you’d go with</h4>
+                    <fieldset>
+                      <legend>When your friends can’t make it, who else could Wilder suggest?</legend>
+                      <label class="prefs-option"><input type="radio" name="sample-circle" value="friends" checked>Only my friends</label>
+                      <label class="prefs-option"><input type="radio" name="sample-circle" value="extended">Friends of friends, too</label>
+                      <label class="prefs-option"><input type="radio" name="sample-circle" value="new-people">Open to meeting new people</label>
+                    </fieldset>
+                  </section>
+                  <section id="prefs-budget" data-prefs-section="Budget">
+                    <h4>Your usual budget</h4>
+                    <p class="prefs-hint">Your share of travel and a place to stay, by kind of trip.</p>
+                    <div class="prefs-money" hidden>
+                      <div class="prefs-budget-kind">
+                        <span id="prefs-budget-kind-label">Kind of trip</span>
+                        <button type="button" data-budget-kind aria-labelledby="prefs-budget-kind-label prefs-budget-current"><span id="prefs-budget-current"></span></button>
+                      </div>
+                      <label>Your budget in SEK<input type="number" min="1" step="1" inputmode="numeric" placeholder="No budget set" aria-describedby="prefs-budget-feedback" data-budget-amount></label>
+                      <p class="prefs-feedback" id="prefs-budget-feedback" aria-live="polite" data-budget-feedback></p>
+                    </div>
+                    <noscript><p>Hiking · 4,000 SEK per person</p></noscript>
+                  </section>
+                  <section id="prefs-needs" data-prefs-section="Needs">
+                    <h4>Your travel needs</h4>
+                    <fieldset>
+                      <legend>Choose what you’d want an agency to plan for.</legend>
+                      <label class="prefs-option"><input type="checkbox" name="sample-need" value="step-free">Step-free access</label>
+                      <label class="prefs-option"><input type="checkbox" name="sample-need" value="gluten-free">Gluten-free options</label>
+                      <label class="prefs-option"><input type="checkbox" name="sample-need" value="no-flying">Avoid flying</label>
+                    </fieldset>
+                  </section>
+                </div>
+                <div class="prefs-picker" hidden>
+                  <div class="prefs-sheet">
+                    <header><h4 id="prefs-picker-title"></h4><button type="button" class="prefs-dismiss" aria-label="Close choices">×</button></header>
+                    <div class="prefs-answers" id="prefs-answers" role="menu" aria-labelledby="prefs-picker-title"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3>Prefs</h3><p>Try changing a preference. Your choices last until you reload this page.</p>
+          </li>
+          <li style="--i:4">
+            <div class="tb-phone">
+              <div class="demo-screen profile-screen" data-preview-profile>
+                <header class="profile-cover">
+                  <span class="profile-avatar" aria-hidden="true">H</span>
+                  <div><h4>Helena</h4><p>Stockholm · @helena</p></div>
+                </header>
+                <button class="demo-back" type="button" data-profile-back hidden>← Profile</button>
+                <details class="profile-item">
+                  <summary>Reviews about you <small>4.8 out of 5 · 3 notes</small></summary>
+                  <div class="profile-page">
+                    <h4 tabindex="-1">Reviews about you</h4>
+                    <p class="profile-score"><span aria-hidden="true">★</span> <strong>4.8</strong> out of 5</p>
+                    <p class="profile-muted">12 fellow travellers rated Helena.</p>
+                    <h5>What people wrote</h5>
+                    <p class="profile-muted">Sample notes. In Wilder, only you see these, and the writers stay anonymous.</p>
+                    <ul class="profile-notes">
+                      <li>“When the ferry was cancelled, Helena found us a bus and saved our hiking day.”</li>
+                      <li>“Always first up for a cold swim. I finally joined her on the last morning.”</li>
+                      <li>“Kept the cabin food shop fair, right down to who had brought their own breakfast.”</li>
+                    </ul>
+                  </div>
+                </details>
+                <details class="profile-item">
+                  <summary>Identity check</summary>
+                  <div class="profile-page">
+                    <h4 tabindex="-1">Identity check</h4>
+                    <p class="profile-status">Complete</p>
+                    <p>Helena has completed her identity check in this sample profile.</p>
+                  </div>
+                </details>
+                <details class="profile-item">
+                  <summary>Connected accounts <small>Spotify · Instagram</small></summary>
+                  <div class="profile-page">
+                    <h4 tabindex="-1">Connected accounts</h4>
+                    <p>Helena’s linked accounts in this example.</p>
+                    <dl class="profile-accounts"><dt>Spotify</dt><dd>Connected</dd><dt>Instagram</dt><dd>Connected</dd></dl>
+                  </div>
+                </details>
+                <details class="profile-item">
+                  <summary>Family <small>4 people</small></summary>
+                  <div class="profile-page">
+                    <h4 tabindex="-1">Family</h4>
+                    <p>Helena’s family on Wilder.</p>
+                    <ul class="profile-family">
+                      <li><span aria-hidden="true">A</span> Alva</li><li><span aria-hidden="true">V</span> Vilgot</li>
+                      <li><span aria-hidden="true">T</span> Tilda</li><li><span aria-hidden="true">E</span> Ebbe</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <h3>Profile</h3><p>Explore Helena’s sample profile and read what her fellow travellers wrote.</p>
+          </li>
+        </ol>
+        </div>
+      </section>
+  </div>
+</div>
+<section class="join" id="waitlist" aria-labelledby="join-title">
+  <h2 id="join-title">Join the<br>waitlist</h2>
+  <p>Wilder isn’t out yet. We’ll email you when it is.</p>
+  <p class="waitlist-count" data-waitlist-count hidden><b></b> <span></span> joined so far.</p>
+  <iframe class="waitlist" src="https://tally.so/embed/DqNgrl?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1" loading="lazy" title="Leave your email to join the Wilder waitlist"></iframe>
+</section>
+</main>
+<script src="preview-calendar.js?v=db62ed5fe"></script>
+<script src="tabs.js?v=20261217"></script>
+<script src="preview-trip-catalog.js?v=2dd1e1c5a"></script>
+<script src="preview-trips.js?v=20261217"></script>
+<script src="data/reel-catalog.js?v=4dc46cf50"></script>
+<script src="preview-proposals.js?v=09bc61b51"></script>
+<script src="preview-feed.js?v=a128da90f"></script>
+<script src="preview-prefs.js?v=da0181219"></script>
+<script src="preview-profile.js?v=8d6e4bc89"></script>
+<script src="waitlist.js?v=1"></script>
+<script src="survey.js?v=d23c93201"></script>
+<script src="home-guide.js?v=20261217"></script>
+<script>
+// The hero film: the small copy on a phone, none when motion is reduced or data is being saved (the still stays).
+(() => {
+  const film = document.querySelector(".hero-film");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+  film.src = Math.max(innerWidth, innerHeight) < 900 ? "film/clips/hero-s.mp4?v=2" : "film/clips/hero.mp4?v=2";
+  new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause()).observe(film);
+})();
+// "Try the app" slides down and goes as soon as the visitor scrolls, and comes back at the top.
+(() => {
+  const go = document.querySelector(".to-app");
+  if (!go) return;
+  const check = () => go.classList.toggle("gone", scrollY > 24);
+  addEventListener("scroll", check, {passive: true});
+  check();
+})();
+</script>
+</body>
+</html>

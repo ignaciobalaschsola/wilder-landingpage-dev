@@ -1,0 +1,531 @@
+{
+ "updated": "2026-12-23T15:31:54Z",
+ "waitlist": {
+  "people": 2
+ },
+ "surveys": [
+  {
+   "key": "travellers",
+   "name": "Travellers",
+   "who": "People who travel with friends",
+   "title": "Trips with friends – a KTH student survey",
+   "intro": "",
+   "answer_url": "https://tally.so/r/1W7G6g",
+   "minutes": null,
+   "responses": 22,
+   "sections": [
+    {
+     "title": "A real trip with friends",
+     "questions": [
+      {
+       "title": "Think of the latest overnight trip your friends stopped planning in the past year, or the last one you discussed if none fell through. What happened after it was suggested? Leave blank if you discussed no trip.",
+       "kind": "text",
+       "answered": 13
+      },
+      {
+       "title": "In the last 12 months, did your friends talk about a trip that never happened?",
+       "kind": "single",
+       "answered": 22,
+       "options": [
+        {
+         "label": "Yes, more than one",
+         "count": 12
+        },
+        {
+         "label": "Yes, one",
+         "count": 5
+        },
+        {
+         "label": "No, all the trips we discussed went ahead",
+         "count": 4
+        },
+        {
+         "label": "No, we still have one or more trips in the works",
+         "count": 1
+        },
+        {
+         "label": "No, we discussed no overnight trip",
+         "count": 0
+        },
+        {
+         "label": "Unsure",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "Thinking of the latest of those trips, what is its status today?",
+       "kind": "single",
+       "answered": 17,
+       "options": [
+        {
+         "label": "The group stopped planning",
+         "count": 5
+        },
+        {
+         "label": "We still want to go but have no date",
+         "count": 10
+        },
+        {
+         "label": "We have a future date",
+         "count": 1
+        },
+        {
+         "label": "Something else",
+         "count": 0
+        },
+        {
+         "label": "I’m unsure",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "title": "What contributed to that trip falling through? Tick every reason that applied. If you’re unsure, tick only “Unsure”.",
+       "kind": "multi",
+       "answered": 5,
+       "options": [
+        {
+         "label": "Dates didn’t line up",
+         "count": 5
+        },
+        {
+         "label": "The total cost was too high",
+         "count": 1
+        },
+        {
+         "label": "We disagreed about the budget",
+         "count": 2
+        },
+        {
+         "label": "Nobody took the lead",
+         "count": 3
+        },
+        {
+         "label": "We disagreed about the destination",
+         "count": 2
+        },
+        {
+         "label": "Too few people could come",
+         "count": 2
+        },
+        {
+         "label": "Booking was too complicated",
+         "count": 0
+        },
+        {
+         "label": "Other",
+         "count": 0
+        },
+        {
+         "label": "Unsure",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "On the most recent overnight trip this group actually took, who handled most of the bookings?",
+       "kind": "single",
+       "answered": 16,
+       "options": [
+        {
+         "label": "One friend booked for the group",
+         "count": 11
+        },
+        {
+         "label": "Several friends booked for the group",
+         "count": 2
+        },
+        {
+         "label": "Everyone booked separately",
+         "count": 3
+        },
+        {
+         "label": "An outside organiser",
+         "count": 0
+        },
+        {
+         "label": "Nothing needed booking",
+         "count": 0
+        },
+        {
+         "label": "Other",
+         "count": 0
+        },
+        {
+         "label": "Unsure",
+         "count": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "How your group plans",
+     "questions": [
+      {
+       "title": "What has been hardest about organising trips with this group? Tick every difficulty that applied. If none applied, tick only “Nothing was hard”.",
+       "kind": "multi",
+       "answered": 22,
+       "options": [
+        {
+         "label": "Finding dates",
+         "count": 19
+        },
+        {
+         "label": "Getting enough people",
+         "count": 5
+        },
+        {
+         "label": "Choosing where to go",
+         "count": 5
+        },
+        {
+         "label": "Agreeing a budget",
+         "count": 9
+        },
+        {
+         "label": "One person doing the work",
+         "count": 7
+        },
+        {
+         "label": "Chasing payments",
+         "count": 7
+        },
+        {
+         "label": "Comparing options",
+         "count": 8
+        },
+        {
+         "label": "Other",
+         "count": 2
+        },
+        {
+         "label": "Nothing was hard",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "Which tools did the group use on its most recent planning attempt? Tick every tool used. If the group used no tools, tick only “None”.",
+       "kind": "multi",
+       "answered": 22,
+       "options": [
+        {
+         "label": "Group chat",
+         "count": 21
+        },
+        {
+         "label": "Date poll",
+         "count": 6
+        },
+        {
+         "label": "Shared calendar",
+         "count": 0
+        },
+        {
+         "label": "Shared document",
+         "count": 1
+        },
+        {
+         "label": "Expense-sharing app",
+         "count": 9
+        },
+        {
+         "label": "Trip-planning app",
+         "count": 5
+        },
+        {
+         "label": "Other",
+         "count": 1
+        },
+        {
+         "label": "None",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "On that planning attempt, how important was it to find a date everyone could make?",
+       "kind": "single",
+       "answered": 22,
+       "options": [
+        {
+         "label": "Not at all important",
+         "count": 0
+        },
+        {
+         "label": "Slightly important",
+         "count": 0
+        },
+        {
+         "label": "Moderately important",
+         "count": 1
+        },
+        {
+         "label": "Very important",
+         "count": 8
+        },
+        {
+         "label": "Extremely important",
+         "count": 13
+        },
+        {
+         "label": "Unsure",
+         "count": 0
+        },
+        {
+         "label": "We did not try to agree on dates",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "How satisfied were you with the way your group tried to find that date?",
+       "kind": "single",
+       "answered": 22,
+       "options": [
+        {
+         "label": "Very dissatisfied",
+         "count": 1
+        },
+        {
+         "label": "Somewhat dissatisfied",
+         "count": 6
+        },
+        {
+         "label": "Neither satisfied nor dissatisfied",
+         "count": 5
+        },
+        {
+         "label": "Somewhat satisfied",
+         "count": 8
+        },
+        {
+         "label": "Very satisfied",
+         "count": 2
+        },
+        {
+         "label": "Unsure",
+         "count": 0
+        }
+       ]
+      },
+      {
+       "title": "In the past three years, how many overnight trips have you taken with someone you knew only through a mutual friend before the trip?",
+       "kind": "single",
+       "answered": 22,
+       "options": [
+        {
+         "label": "0",
+         "count": 6
+        },
+        {
+         "label": "1",
+         "count": 11
+        },
+        {
+         "label": "2–3",
+         "count": 1
+        },
+        {
+         "label": "4–5",
+         "count": 2
+        },
+        {
+         "label": "6 or more",
+         "count": 0
+        },
+        {
+         "label": "Unsure",
+         "count": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Your age",
+     "questions": [
+      {
+       "title": "What is your age range?",
+       "kind": "single",
+       "answered": 22,
+       "options": [
+        {
+         "label": "18–20",
+         "count": 0
+        },
+        {
+         "label": "21–24",
+         "count": 13
+        },
+        {
+         "label": "25–29",
+         "count": 5
+        },
+        {
+         "label": "30–35",
+         "count": 0
+        },
+        {
+         "label": "36 or older",
+         "count": 4
+        },
+        {
+         "label": "Prefer not to say",
+         "count": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "agencies",
+   "name": "Travel agencies",
+   "who": "People who work at a travel agency or a travel start-up",
+   "title": "Group trip enquiries – a KTH student survey",
+   "intro": "",
+   "answer_url": "https://tally.so/r/LDW5ky",
+   "minutes": null,
+   "responses": 0,
+   "sections": [
+    {
+     "title": "Recent friend-group enquiries",
+     "questions": [
+      {
+       "title": "In the past 12 months, how many different groups of friends, mostly aged 18–35, enquired about a trip with your business?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "0",
+        "1–5",
+        "6–20",
+        "21 or more",
+        "Unsure of the count",
+        "Unsure of their ages"
+       ]
+      },
+      {
+       "title": "In the past 12 months, do you remember an enquiry from a group of friends, mostly aged 18–35, that you personally handled?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "Yes",
+        "No",
+        "I handled a friend-group enquiry but don’t know their ages",
+        "Outside my role"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Your latest such enquiry",
+     "questions": [
+      {
+       "title": "What did the group ask for?",
+       "kind": "text",
+       "answered": null
+      },
+      {
+       "title": "What did you do next?",
+       "kind": "text",
+       "answered": null
+      },
+      {
+       "title": "What, if anything, made this enquiry difficult to turn into a booking? You can answer “nothing”.",
+       "kind": "text",
+       "answered": null
+      },
+      {
+       "title": "What happened to the group’s enquiry?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "The group booked with us",
+        "The group chose another option",
+        "The group stopped planning",
+        "We declined the enquiry",
+        "We lost contact",
+        "The enquiry is still open",
+        "Something else",
+        "Unsure"
+       ]
+      },
+      {
+       "title": "How long after the first enquiry did your team send a priced offer?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "Up to 24 hours",
+        "Over 24 hours to 48 hours",
+        "Over 48 hours to 7 days",
+        "Over 7 days",
+        "No offer was sent and the enquiry is closed",
+        "No offer has been sent and the enquiry is still open",
+        "Unsure"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Preparing the offer",
+     "questions": [
+      {
+       "title": "How much active staff time did that first priced offer take in total?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "Under 1 hour",
+        "1 to under 3 hours",
+        "3 to under 8 hours",
+        "8 hours or more",
+        "Unsure",
+        "Prefer not to answer"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "About your business",
+     "questions": [
+      {
+       "title": "What is your main role?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "Owner or founder",
+        "Management",
+        "Sales or bookings",
+        "Operations",
+        "Marketing",
+        "Other",
+        "Prefer not to say"
+       ]
+      },
+      {
+       "title": "Which country is your office or team based in?",
+       "kind": "text",
+       "answered": null
+      },
+      {
+       "title": "How many people work at the business, including working owners?",
+       "kind": "single",
+       "answered": null,
+       "choices": [
+        "1–5",
+        "6–20",
+        "21–100",
+        "101 or more",
+        "Unsure",
+        "Prefer not to say"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
